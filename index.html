@@ -83,7 +83,7 @@ strong,em{font-style:normal}
   background:#DCE6F4;z-index:40;
 }
 .top-progress i{
-  display:block;height:100%;width:6.67%;
+  display:block;height:100%;width:6.25%;
   background:linear-gradient(90deg,var(--primary),#3B76D6);
   transition:width .35s cubic-bezier(.22,1,.36,1);
 }
@@ -202,6 +202,7 @@ main{
 }
 .topic-title strong{color:var(--primary)}
 .topic-title strong.hot{color:var(--hot)}
+.topic-title strong.good{color:var(--good)}
 
 /* Badges */
 .badge{
@@ -260,19 +261,19 @@ main{
 .hero-toc{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin-top:26px;
+  gap:11px;
+  margin-top:22px;
 }
 .toc-btn{
   display:flex;
   align-items:center;
   gap:12px;
-  padding:14px 18px;
+  padding:13px 16px;
   border-radius:16px;
   background:var(--surface);
   border:1.5px solid var(--line);
   text-align:left;
-  font-size:.88em;
+  font-size:.86em;
   font-weight:800;
   color:var(--ink);
   box-shadow:0 4px 14px rgba(15,29,51,0.05);
@@ -298,6 +299,14 @@ main{
 }
 .toc-btn.hot b{
   background:var(--hot);
+  color:#FFFFFF;
+}
+.toc-btn.good{
+  background:var(--good-soft);
+  border-color:var(--good-border);
+}
+.toc-btn.good b{
+  background:var(--good);
   color:#FFFFFF;
 }
 .hero-art{
@@ -656,40 +665,65 @@ main{
 .plan-card.priority{
   border-left-color:var(--hot);
 }
+.plan-card.good-card{
+  border-left-color:var(--good);
+}
 .plan-head{
   display:flex;
   align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
+  gap:10px;
+  flex-wrap:nowrap;
+  margin-bottom:6px;
 }
 .plan-num{
-  width:38px;
-  height:38px;
-  border-radius:12px;
+  width:34px;
+  height:34px;
+  border-radius:10px;
   display:grid;
   place-items:center;
   font-weight:900;
-  font-size:.95em;
+  font-size:.88em;
   background:var(--primary);
   color:#FFFFFF;
   flex:none;
 }
 .plan-card.priority .plan-num{background:var(--hot)}
+.plan-card.good-card .plan-num{background:var(--good)}
 .plan-title{
-  font-size:1.08em;
+  flex:1;
+  min-width:0;
+  font-size:1.02em;
   font-weight:900;
   color:var(--ink);
-  line-height:1.3;
+  line-height:1.25;
+  letter-spacing:-.045em;
+}
+.action-3-grid .plan-card{
+  padding:clamp(18px,2.2vh,26px) clamp(18px,1.7vw,24px);
+}
+.action-3-grid .plan-title{
+  font-size:clamp(16px,1.16vw,21px);
+  letter-spacing:-.055em;
+  white-space:nowrap;
+}
+.plan-badge-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:-6px;
+  margin-bottom:2px;
 }
 .plan-summary{
-  font-size:.96em;
+  font-size:.94em;
   font-weight:800;
   color:var(--primary-dark);
   line-height:1.45;
+  padding-top:2px;
   padding-bottom:10px;
   border-bottom:1.5px dashed var(--line);
 }
 .plan-card.priority .plan-summary{color:var(--hot)}
+.plan-card.good-card .plan-summary{color:var(--good)}
 .plan-detail{
   font-size:.9em;
   color:var(--ink-secondary);
@@ -740,8 +774,13 @@ main{
   line-height:1.5;
 }
 .info-banner strong{color:var(--primary-dark);font-weight:900}
+.info-banner.good{
+  background:var(--good-soft);
+  border-color:var(--good-border);
+}
+.info-banner.good strong{color:var(--good)}
 
-/* Roadmap (Slide 13) */
+/* Roadmap (Slide 14) */
 .road-3-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -767,16 +806,16 @@ main{
 .road-card ul{
   padding-left:1.15em;
   display:grid;
-  gap:12px;
-  font-size:.92em;
-  line-height:1.55;
+  gap:11px;
+  font-size:.91em;
+  line-height:1.52;
   color:var(--ink-secondary);
 }
 .road-card li strong{color:var(--primary-dark);font-weight:900}
 .road-card[data-phase="early"] li strong{color:var(--hot)}
 .road-card[data-phase="coop"] li strong{color:var(--good)}
 
-/* Reflection Slide (Slide 14) */
+/* Reflection Slide (Slide 15) */
 .reflect-box{
   background:var(--surface);
   border:2px solid var(--primary-border);
@@ -814,7 +853,7 @@ main{
   color:var(--ink-secondary);
 }
 
-/* Ending Slide (Slide 15) */
+/* Ending Slide (Slide 16) */
 .ending-wrap{
   text-align:center;
   display:grid;
@@ -1082,6 +1121,8 @@ dialog::backdrop{
           <button type="button" class="toc-btn" data-jump="7"><b>04</b> 학생자치 활성화</button>
           <button type="button" class="toc-btn" data-jump="9"><b>05</b> 공동체 생활지도</button>
           <button type="button" class="toc-btn" data-jump="11"><b>06</b> 생활·안전 환경</button>
+          <button type="button" class="toc-btn good" data-jump="12"><b>07</b> 기초학력 책임지도 연계</button>
+          <button type="button" class="toc-btn" data-jump="13"><b>08</b> 실행 로드맵 · 다짐</button>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -1611,8 +1652,9 @@ dialog::backdrop{
       <article class="plan-card priority">
         <div class="plan-head">
           <span class="plan-num">1</span>
-          <h3 class="plan-title" data-editable>규칙 및 벌점 부여 기준의 일관성 확보 <span class="badge hot">전 교원 협조</span></h3>
+          <h3 class="plan-title" data-editable>규칙 및 벌점 부여 기준의 일관성 확보</h3>
         </div>
+        <div class="plan-badge-row"><span class="badge hot">전 교원 협조</span></div>
         <div class="plan-summary" data-editable>모든 공간·상황에서 통일된 기준으로 규칙 적용 및 벌점 부여</div>
         <p class="plan-detail" data-editable>규칙을 지키는 학생이 불공정함을 느끼지 않도록, 교내 규칙과 특히 <strong>벌점 부여 기준이 통일적으로 적용</strong>될 수 있도록 선생님들의 적극적인 협조를 요청드립니다.</p>
       </article>
@@ -1677,18 +1719,66 @@ dialog::backdrop{
   </div>
 </section>
 
-<!-- SLIDE 13: TOPIC 07 (1/2) EXECUTION ROADMAP -->
-<section class="slide" id="s13" data-title="07 · 실행 로드맵 (1/2)" data-sub="시기별·주체별 실행 요약" data-note="차년도 실행 계획을 시기별·주체별로 한눈에 정리했습니다. 학기 초 선제 조치로 오해를 예방하고, 학기 중 상시 실행으로 소통과 체감을 넓히며, 전 교원·학부모·유관 부서의 협조를 바탕으로 안전한 학교를 만들겠습니다.">
+<!-- SLIDE 13: TOPIC 07 BASIC ACADEMIC ACHIEVEMENT LINKAGE (NEW) -->
+<section class="slide" id="s13" data-title="07 · 기초학력 책임지도 내실화" data-sub="생활안전부 연계 방안 3가지" data-note="다음은 전 부서 공통 환류 과제인 기초학력 책임지도 내실화를 위한 생활안전부 연계 방안입니다. 생활지도와 상담 과정에서 학습 결손 징후를 조기 파악해 연구부·교육복지부·가정과 공유하고, 지각·무단결과 예방 및 가정 선제 소통을 강화하며, 학생회 중심의 바른 생활습관 캠페인으로 소외 없는 학급 문화를 형성하겠습니다.">
   <div class="slide-inner">
     <header class="topic-header">
       <div class="topic-meta">
         <div class="topic-tag-group">
-          <span class="topic-num">07 · 실행 로드맵</span>
+          <span class="topic-num good">07 · 실행 과제 5</span>
+          <span class="topic-sublabel">전 부서 공통 환류 · 11번 기초학력 책임지도 내실화 연계</span>
+        </div>
+      </div>
+      <h2 class="topic-title" data-editable>기초학력 책임지도 내실화: <strong class="good">"조기 징후 공유 · 습관 예방 · 배려 문화"</strong></h2>
+    </header>
+
+    <div class="info-banner good" data-editable>
+      생활지도·출결 관리·학생자치 등 <strong>생활안전부 고유 역량을 연계</strong>하여, 기본 생활습관의 흐트러짐이 기초학력 부진과 학습 결손으로 이어지지 않도록 예방·지원합니다.
+    </div>
+
+    <div class="action-3-grid">
+      <article class="plan-card good-card">
+        <div class="plan-head">
+          <span class="plan-num">1</span>
+          <h3 class="plan-title" data-editable>학습 결손 징후 조기 파악·공유</h3>
+        </div>
+        <div class="plan-summary" data-editable>생활지도·상담 중 위기 징후 파악 → 연구부·교육복지부·가정 공유</div>
+        <p class="plan-detail" data-editable>생활지도 및 상담 과정에서 잦은 지각·결석, 수업 무기력, 교우관계 갈등 등 학습 결손으로 이어질 수 있는 징후를 조기에 파악하여 <strong>연구부·교육복지부 및 가정과 공유</strong>함.</p>
+      </article>
+
+      <article class="plan-card good-card">
+        <div class="plan-head">
+          <span class="plan-num">2</span>
+          <h3 class="plan-title" data-editable>지각·무단결과 예방 및 가정 선제 소통</h3>
+        </div>
+        <div class="plan-summary" data-editable>기본 생활습관 안정화로 기초학력 부진·학습 결손 누적 차단</div>
+        <p class="plan-detail" data-editable>지각·무단결과 예방 지도 및 가정과의 선제적 소통을 강화하여, 기본 생활습관의 흐트러짐이 <strong>기초학력 부진과 학습 결손으로 누적되지 않도록 예방</strong>함.</p>
+      </article>
+
+      <article class="plan-card good-card">
+        <div class="plan-head">
+          <span class="plan-num">3</span>
+          <h3 class="plan-title" data-editable>학생회 중심 바른 생활습관 캠페인</h3>
+        </div>
+        <div class="plan-summary" data-editable>소외 없는 상호 배려·협력적 학급 문화 형성</div>
+        <p class="plan-detail" data-editable>학생회 중심의 바른 생활습관 캠페인을 운영하여, 학습과 학교생활에서 소외되는 학생이 없는 <strong>상호 배려·협력적 학급 문화</strong>를 형성함.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 14: TOPIC 08 (1/2) EXECUTION ROADMAP -->
+<section class="slide" id="s14" data-title="08 · 실행 로드맵 (1/2)" data-sub="시기별·주체별 실행 요약" data-note="차년도 실행 계획을 시기별·주체별로 한눈에 정리했습니다. 학기 초 선제 조치로 오해를 예방하고, 학기 중 상시 실행으로 소통·체감 및 기본 생활습관 예방을 넓히며, 전 교원·학부모·유관 부서의 협조를 바탕으로 안전한 학교를 만들겠습니다.">
+  <div class="slide-inner">
+    <header class="topic-header">
+      <div class="topic-meta">
+        <div class="topic-tag-group">
+          <span class="topic-num">08 · 실행 로드맵</span>
           <span class="topic-sublabel">차년도 생활안전부 실행 요약 및 협조 요청</span>
         </div>
         <div class="step-pills" aria-label="주제 내 단계">
-          <button type="button" class="step-pill current" data-jump="12">1 / 2 · 실행 로드맵</button>
-          <button type="button" class="step-pill" data-jump="13">2 / 2 · 성찰 및 다짐</button>
+          <button type="button" class="step-pill current" data-jump="13">1 / 2 · 실행 로드맵</button>
+          <button type="button" class="step-pill" data-jump="14">2 / 2 · 성찰 및 다짐</button>
         </div>
       </div>
       <h2 class="topic-title" data-editable>한눈에 보는 <strong>"어떻게 뭘 하겠다"</strong> 실행 로드맵</h2>
@@ -1714,12 +1804,12 @@ dialog::backdrop{
 
       <article class="road-card" data-phase="ongoing">
         <span class="badge">학기 중 · 상시 실행</span>
-        <h3 data-editable>투명 소통 · 체감 확대</h3>
+        <h3 data-editable>투명 소통 · 체감 확대 · 습관 예방</h3>
         <ul>
           <li data-editable><strong>반복 갈등 시 가정 선제 공유</strong> 및 객관적 절차 준수</li>
-          <li data-editable><strong>사복데이·시설 개선</strong> 등 추진 예정</li>
-          <li data-editable><strong>전자 게시판·학급 게시물</strong>로 간담회·행사 상시 홍보</li>
+          <li data-editable><strong>사복데이·시설 개선</strong> 추진 및 <strong>전자·학급 게시물</strong> 상시 홍보</li>
           <li data-editable><strong>그린마일리지</strong> 가정 연계 지도 지속</li>
+          <li data-editable><strong>지각·무단결과 예방</strong> 및 <strong>바른 생활습관 캠페인</strong>(기초학력 연계)</li>
         </ul>
       </article>
 
@@ -1729,25 +1819,25 @@ dialog::backdrop{
         <ul>
           <li data-editable><strong>전 교원:</strong> 교내 규칙 및 <strong>벌점 부여 기준의 일관된 적용</strong></li>
           <li data-editable><strong>학부모:</strong> 공유 사안에 대한 <strong>책임 있는 사실 확인·가정 지도</strong></li>
-          <li data-editable><strong>유관 부서:</strong> 교통 안전 교육 연계 등</li>
+          <li data-editable><strong>유관 부서:</strong> <strong>연구부·교육복지부 학습 결손 징후 공유</strong>, 교통 안전 교육 연계 등</li>
         </ul>
       </article>
     </div>
   </div>
 </section>
 
-<!-- SLIDE 14: TOPIC 07 (2/2) REFLECTION & COMMITMENT -->
-<section class="slide" id="s14" data-title="07 · 성찰 및 다짐 (2/2)" data-sub="부서 운영 성찰 및 차년도 추진 다짐" data-note="마지막으로 부서 운영 성찰과 차년도 다짐입니다. 올해 여러 사업을 동시다발적으로 추진하며 일부 아쉬움이 있었던 점을 돌아보고, 내년에는 핵심 과제에 선택과 집중하며 학교 공동체와의 협업으로 더 안정적인 생활안전 문화를 만들어 가겠습니다.">
+<!-- SLIDE 15: TOPIC 08 (2/2) REFLECTION & COMMITMENT -->
+<section class="slide" id="s15" data-title="08 · 성찰 및 다짐 (2/2)" data-sub="부서 운영 성찰 및 차년도 추진 다짐" data-note="마지막으로 부서 운영 성찰과 차년도 다짐입니다. 올해 여러 사업을 동시다발적으로 추진하며 일부 아쉬움이 있었던 점을 돌아보고, 내년에는 핵심 과제에 선택과 집중하며 학교 공동체와의 협업으로 더 안정적인 생활안전 문화를 만들어 가겠습니다.">
   <div class="slide-inner">
     <header class="topic-header">
       <div class="topic-meta">
         <div class="topic-tag-group">
-          <span class="topic-num">07 · 실행 로드맵</span>
+          <span class="topic-num">08 · 실행 로드맵</span>
           <span class="topic-sublabel">부서 운영 성찰 및 차년도 추진 다짐</span>
         </div>
         <div class="step-pills" aria-label="주제 내 단계">
-          <button type="button" class="step-pill" data-jump="12">1 / 2 · 실행 로드맵</button>
-          <button type="button" class="step-pill current" data-jump="13">2 / 2 · 성찰 및 다짐</button>
+          <button type="button" class="step-pill" data-jump="13">1 / 2 · 실행 로드맵</button>
+          <button type="button" class="step-pill current" data-jump="14">2 / 2 · 성찰 및 다짐</button>
         </div>
       </div>
       <h2 class="topic-title" data-editable>부서 운영 성찰 및 차년도 추진 다짐</h2>
@@ -1760,11 +1850,11 @@ dialog::backdrop{
     <div class="reflect-2-grid">
       <article class="reflect-card">
         <h3 data-editable>01 · 선택과 집중</h3>
-        <p data-editable>학교폭력 사전 안내·가정 소통, 학생자치 성과 공유, 생활규정 적용 일관성에 부서 역량을 우선 집중하겠습니다.</p>
+        <p data-editable>학교폭력 사전 안내·가정 소통, 학생자치 성과 공유, 생활규정 적용 일관성 및 기초학력 연계 생활습관 지도에 부서 역량을 우선 집중하겠습니다.</p>
       </article>
       <article class="reflect-card">
         <h3 data-editable>02 · 협업 체계 보완</h3>
-        <p data-editable>부서 단독 대응의 한계를 넘어 담임교사, 유관 부서, 학생회, 학부모와의 긴밀한 협력을 통해 안정적인 생활안전 문화를 만들어 가겠습니다.</p>
+        <p data-editable>부서 단독 대응의 한계를 넘어 담임교사, 유관 부서(연구부·교육복지부 등), 학생회, 학부모와의 긴밀한 협력을 통해 안정적인 생활안전 문화를 만들어 가겠습니다.</p>
       </article>
     </div>
 
@@ -1774,8 +1864,8 @@ dialog::backdrop{
   </div>
 </section>
 
-<!-- SLIDE 15: ENDING -->
-<section class="slide" id="s15" data-title="마무리" data-sub="감사합니다" data-note="이상으로 2026학년도 생활안전부 학교평가 결과 및 개선 방향 발표를 마치겠습니다. 경청해 주셔서 감사합니다.">
+<!-- SLIDE 16: ENDING -->
+<section class="slide" id="s16" data-title="마무리" data-sub="감사합니다" data-note="이상으로 2026학년도 생활안전부 학교평가 결과 및 개선 방향 발표를 마치겠습니다. 경청해 주셔서 감사합니다.">
   <div class="slide-inner">
     <div class="ending-wrap">
       <h1 data-editable>감사합니다.</h1>
@@ -1789,7 +1879,7 @@ dialog::backdrop{
 <!-- Bottom Presenter & Navigation Dock -->
 <nav class="dock" aria-label="발표 제어 도구">
   <button type="button" class="nav-arrow" id="prev" aria-label="이전 슬라이드">←</button>
-  <span class="counter" id="counter" aria-live="polite">1 / 15</span>
+  <span class="counter" id="counter" aria-live="polite">1 / 16</span>
   <button type="button" class="nav-arrow" id="next" aria-label="다음 슬라이드">→</button>
   <span class="dock-sep" aria-hidden="true"></span>
   <button type="button" id="btn-overview" title="전체 슬라이드 목차 (G)">목차 (G)</button>
@@ -1838,7 +1928,7 @@ dialog::backdrop{
 <!-- MODAL: Slide Overview -->
 <dialog id="modal-overview" aria-labelledby="m2-title">
   <div class="modal-head">
-    <h3 id="m2-title">전체 슬라이드 목차 (15장)</h3>
+    <h3 id="m2-title">전체 슬라이드 목차 (16장)</h3>
     <button type="button" class="modal-close" aria-label="닫기">✕</button>
   </div>
   <div class="overview-grid" id="overview-grid"></div>
@@ -1958,12 +2048,12 @@ dialog::backdrop{
     });
   });
 
-  /* Slide 13: Roadmap phase highlight */
+  /* Slide 14: Roadmap phase highlight */
   $$('#road-filters button').forEach((btn) => {
     btn.addEventListener('click', () => {
       $$('#road-filters button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       const phase = btn.dataset.phase;
-      $$('#s13 .road-card').forEach((card) => {
+      $$('#s14 .road-card').forEach((card) => {
         card.classList.toggle('dim', phase !== 'all' && card.dataset.phase !== phase);
       });
     });
@@ -2071,7 +2161,7 @@ dialog::backdrop{
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = '2026_생활안전부_학교평가_피드백_개선본.html';
+    a.download = '2026학년도_생활안전부_학교평가_피드백_개선본.html';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 15000);
     showToast('수정된 HTML 파일을 저장했습니다.');
