@@ -1,872 +1,1831 @@
 <!doctype html>
-<html lang="ko"><head>
+<html lang="ko">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2026학년도 학교평가 결과 및 개선 방향 · 생활안전부</title>
+<title>2026학년도 생활안전부 학교평가 피드백 · 강북중학교</title>
 <style>
 :root{
-  --bg:#F4F8FF;
-  --paper:#fbfdff;
-  --accent:#4569AD;
-  --accent-dark:#345a99;
-  --soft:#A0B5D2;
-  --ink:#202D43;
-  --muted:#496082;
-  --line:#c8d6e9;
-  --hot:#FF5964;
-  --hot-bg:#fff0f1;
-  --hot-ink:#a32234;
-  --good:#2ea45c;
-  --good-bg:#ecf9f1;
-  --good-ink:#1c6d3b;
-  --warn:#d97706;
-  --warn-bg:#fff8eb;
-  --main:clamp(24px,2.45vw,44px);
-  --sub:clamp(16px,1.55vw,26px);
-  --body:clamp(14px,1.18vw,20px);
+  /* High-Contrast Large-Hall Editorial Palette */
+  --bg:#F4F7FC;
+  --surface:#FFFFFF;
+  --surface-soft:#F7FAFF;
+  --ink:#0F1D33;
+  --ink-secondary:#2C415E;
+  --muted:#475D7A;
+  --line:#C9D7EA;
+  --line-strong:#9CB4D4;
+
+  --primary:#1D4E9E;
+  --primary-dark:#123673;
+  --primary-soft:#EAF2FF;
+  --primary-border:#AFC8F0;
+
+  --hot:#C81E3A;
+  --hot-bright:#E53852;
+  --hot-soft:#FFF1F3;
+  --hot-border:#F4B6C0;
+
+  --good:#157A42;
+  --good-bright:#229A57;
+  --good-soft:#ECF9F1;
+  --good-border:#A6DEC0;
+
+  --warn:#B45309;
+  --warn-soft:#FFF7E8;
+  --warn-border:#F3CE8D;
+
+  --scale:1;
+  --radius-lg:24px;
+  --radius-md:18px;
+  --radius-sm:12px;
+  --shadow-card:0 10px 28px rgba(15,29,51,0.07);
+  --shadow-float:0 12px 32px rgba(15,29,51,0.12);
 }
+
 *{box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0}
 body{
-  margin:0;
-  color:var(--ink);
   background:
-    radial-gradient(circle at 8% 5%,#4569ad1e,transparent 35%),
-    linear-gradient(#4569ad0c 1px,transparent 1px),
-    linear-gradient(90deg,#4569ad0c 1px,transparent 1px),
+    radial-gradient(circle at 6% 4%, rgba(29,78,158,0.08), transparent 34%),
+    radial-gradient(circle at 96% 96%, rgba(21,122,66,0.06), transparent 30%),
     var(--bg);
-  background-size:auto,34px 34px,34px 34px;
-  font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;
+  color:var(--ink);
+  font-family:'Pretendard','Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',system-ui,-apple-system,sans-serif;
   word-break:keep-all;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
 }
-button,a,input{font:inherit}
+
+button,input{font:inherit}
 button{
   cursor:pointer;
-  color:inherit;
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:9px 15px;
+  color:var(--ink);
+  background:var(--surface);
+  border:1.5px solid var(--line-strong);
+  border-radius:12px;
+  padding:8px 14px;
   font-weight:700;
-  transition:background .18s,box-shadow .18s,border-color .18s,transform .15s;
+  transition:background .18s,border-color .18s,color .18s,box-shadow .18s,transform .14s;
 }
-button:hover{border-color:var(--accent);box-shadow:0 5px 18px #4569ad26}
-button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent-dark);outline-offset:3px}
-button:disabled{opacity:.35;cursor:default;box-shadow:none}
-h1,h2,h3,p,ul,ol{margin:0}
-h1{font-size:clamp(34px,4.1vw,72px);line-height:1.22;letter-spacing:-.05em}
-h2{font-size:var(--main);line-height:1.3;letter-spacing:-.04em}
-h3{font-size:clamp(17px,1.45vw,25px);line-height:1.35;letter-spacing:-.025em}
-p{line-height:1.6}
-em,strong{font-style:normal;color:var(--accent-dark)}
-[hidden]{display:none!important}
-.sub{font-size:var(--sub);color:var(--muted)}
+button:hover:not(:disabled){
+  border-color:var(--primary);
+  box-shadow:0 4px 14px rgba(29,78,158,0.16);
+}
+button:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+strong,em{font-style:normal}
 
-/* Slide Frame */
+/* Top Progress Bar */
+.top-progress{
+  position:fixed;top:0;left:0;right:0;height:6px;
+  background:#DCE6F4;z-index:40;
+}
+.top-progress i{
+  display:block;height:100%;width:6.67%;
+  background:linear-gradient(90deg,var(--primary),#3B76D6);
+  transition:width .35s cubic-bezier(.22,1,.36,1);
+}
+
+/* Deck Stage */
+main{
+  height:100dvh;
+  width:100vw;
+  position:relative;
+  overflow:hidden;
+}
+
 .slide{
   display:none;
-  min-height:100dvh;
-  padding:82px 118px 34px 4.5vw;
-  align-content:center;
-  gap:clamp(14px,2vh,24px);
-  position:relative;
-  font-size:var(--body);
+  height:100dvh;
+  width:100%;
+  padding:clamp(22px,3vh,36px) clamp(28px,4.5vw,76px) clamp(76px,9vh,96px);
+  overflow-y:auto;
+  flex-direction:column;
+  justify-content:center;
+  gap:clamp(18px,2.5vh,30px);
+  font-size:calc(clamp(17px,1.42vw,24px) * var(--scale));
 }
-.slide.active{display:grid;animation:appear .25s ease}
-.slide:before{
-  content:'';
-  position:absolute;
-  inset:14px;
-  border:1px solid var(--line);
-  border-radius:28px;
-  pointer-events:none;
+.slide.active{
+  display:flex;
+  animation:slideIn .28s cubic-bezier(.22,1,.36,1);
 }
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.floating{animation:float 6s ease-in-out infinite}
+@keyframes slideIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
 
-.eyebrow{
-  font-size:clamp(11px,.95vw,15px);
-  letter-spacing:.12em;
-  color:var(--accent-dark);
-  font-weight:800;
+.slide-inner{
+  width:min(1440px,100%);
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:clamp(18px,2.4vh,28px);
+}
+
+/* Shared Topic Header (Consistent Across Paired Slides) */
+.topic-header{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding-bottom:clamp(12px,1.6vh,18px);
+  border-bottom:2.5px solid var(--line);
+}
+.topic-meta{
   display:flex;
   align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.topic-tag-group{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.topic-num{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 14px;
+  border-radius:999px;
+  background:var(--primary);
+  color:#FFFFFF;
+  font-size:.74em;
+  font-weight:800;
+  letter-spacing:.04em;
+}
+.topic-num.hot{background:var(--hot)}
+.topic-num.good{background:var(--good)}
+.topic-sublabel{
+  font-size:.82em;
+  font-weight:700;
+  color:var(--muted);
+}
+
+/* Step Indicator for Multi-Slide Topics */
+.step-pills{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--surface);
+  padding:5px 8px;
+  border-radius:999px;
+  border:1.5px solid var(--line);
+}
+.step-pill{
+  font-size:.72em;
+  font-weight:800;
+  padding:4px 12px;
+  border-radius:999px;
+  color:var(--muted);
+  border:none;
+  background:transparent;
+}
+.step-pill:hover{box-shadow:none;color:var(--primary)}
+.step-pill.current{
+  background:var(--primary-soft);
+  color:var(--primary-dark);
+}
+.step-pill.current.hot{
+  background:var(--hot-soft);
+  color:var(--hot);
+}
+
+.topic-title{
+  font-size:calc(clamp(28px,2.75vw,48px) * var(--scale));
+  font-weight:900;
+  line-height:1.25;
+  letter-spacing:-.035em;
+  color:var(--ink);
+}
+.topic-title strong{color:var(--primary)}
+.topic-title strong.hot{color:var(--hot)}
+
+/* Badges */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 13px;
+  border-radius:999px;
+  font-size:.76em;
+  font-weight:800;
+  background:var(--primary-soft);
+  color:var(--primary-dark);
+  border:1px solid var(--primary-border);
+  white-space:nowrap;
+}
+.badge.hot{background:var(--hot-soft);color:var(--hot);border-color:var(--hot-border)}
+.badge.good{background:var(--good-soft);color:var(--good);border-color:var(--good-border)}
+.badge.warn{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-border)}
+
+/* Hero Slide (Slide 1) */
+.hero-layout{
+  display:grid;
+  grid-template-columns:1.28fr 0.82fr;
+  align-items:center;
+  gap:clamp(24px,4vw,60px);
+}
+.hero-school{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:7px 16px;
+  border-radius:999px;
+  background:var(--primary-soft);
+  border:1.5px solid var(--primary-border);
+  color:var(--primary-dark);
+  font-weight:800;
+  font-size:.82em;
+  width:fit-content;
+}
+.hero-h1{
+  font-size:calc(clamp(38px,4.2vw,72px) * var(--scale));
+  font-weight:900;
+  line-height:1.18;
+  letter-spacing:-.04em;
+  color:var(--ink);
+  margin-top:14px;
+}
+.hero-h1 span{color:var(--primary)}
+.hero-lead{
+  font-size:calc(clamp(20px,1.9vw,32px) * var(--scale));
+  color:var(--ink-secondary);
+  font-weight:700;
+  margin-top:16px;
+  line-height:1.45;
+}
+.hero-toc{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:26px;
+}
+.toc-btn{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 18px;
+  border-radius:16px;
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  text-align:left;
+  font-size:.88em;
+  font-weight:800;
+  color:var(--ink);
+  box-shadow:0 4px 14px rgba(15,29,51,0.05);
+}
+.toc-btn:hover{
+  transform:translateY(-2px);
+  border-color:var(--primary);
+}
+.toc-btn b{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:var(--primary-soft);
+  color:var(--primary-dark);
+  font-size:.9em;
+  flex:none;
+}
+.toc-btn.hot{
+  background:var(--hot-soft);
+  border-color:var(--hot-border);
+}
+.toc-btn.hot b{
+  background:var(--hot);
+  color:#FFFFFF;
+}
+.hero-art{
+  display:grid;
+  place-items:center;
+}
+.hero-art svg{
+  width:min(100%,380px);
+  height:auto;
+  filter:drop-shadow(0 18px 34px rgba(15,29,51,0.12));
+}
+
+/* Filter Controls */
+.filter-bar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.filter-bar button{
+  padding:10px 18px;
+  border-radius:999px;
+  font-size:.84em;
+  background:var(--surface);
+  border:1.5px solid var(--line-strong);
+  color:var(--ink-secondary);
+}
+.filter-bar button[aria-pressed="true"]{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#FFFFFF;
+  box-shadow:0 6px 16px rgba(29,78,158,0.24);
+}
+
+/* Slide 2: Big High-Contrast Horizontal Bar Chart */
+.score-board{
+  display:grid;
+  gap:18px;
+}
+.metric-card{
+  background:var(--surface);
+  border:2px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:clamp(18px,2.2vh,26px) clamp(22px,2.4vw,32px);
+  box-shadow:var(--shadow-card);
+  display:grid;
+  gap:14px;
+}
+.metric-card.lowest{
+  border-color:var(--hot);
+  background:linear-gradient(90deg,#FFF6F7 0%,#FFFFFF 35%);
+}
+.metric-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.metric-name{
+  font-size:1.1em;
+  font-weight:900;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.metric-avg{
+  font-size:1.22em;
+  font-weight:900;
+  color:var(--primary-dark);
+  font-variant-numeric:tabular-nums;
+}
+.metric-card.lowest .metric-avg{color:var(--hot)}
+.bars-grid{
+  display:grid;
+  gap:10px;
+}
+.bar-row{
+  display:grid;
+  grid-template-columns:86px 1fr 68px;
+  align-items:center;
+  gap:14px;
+  transition:opacity .22s;
+}
+.bar-row.dim{opacity:.2}
+.bar-who{
+  font-size:.88em;
+  font-weight:800;
+  color:var(--ink-secondary);
+  text-align:right;
+}
+.bar-track{
+  height:22px;
+  border-radius:999px;
+  background:#E6EEF9;
+  overflow:hidden;
+  position:relative;
+}
+.bar-fill{
+  height:100%;
+  border-radius:999px;
+  transition:width .65s cubic-bezier(.22,1,.36,1);
+}
+.bar-fill.student{background:linear-gradient(90deg,#3B76D6,#1D4E9E)}
+.bar-fill.parent{background:linear-gradient(90deg,#EB6A5A,#C81E3A)}
+.bar-fill.teacher{background:linear-gradient(90deg,#2EA45C,#157A42)}
+.bar-num{
+  font-size:1em;
+  font-weight:900;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+
+/* Slide 3: KPI & Diagnosis Summary */
+.kpi-hero-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,2vw,26px);
+}
+.kpi-big-card{
+  background:var(--surface);
+  border:2px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:clamp(22px,2.8vh,34px) clamp(24px,2.6vw,36px);
+  box-shadow:var(--shadow-card);
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+.kpi-big-card.hot{
+  background:var(--hot-soft);
+  border-color:var(--hot-border);
+}
+.kpi-figure{
+  font-size:calc(clamp(44px,4.5vw,74px) * var(--scale));
+  font-weight:900;
+  line-height:1;
+  color:var(--primary-dark);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.kpi-big-card.hot .kpi-figure{color:var(--hot)}
+.kpi-desc{
+  display:grid;
+  gap:6px;
+}
+.kpi-desc strong{
+  font-size:1.05em;
+  font-weight:900;
+  color:var(--ink);
+}
+.kpi-desc p{
+  font-size:.88em;
+  color:var(--ink-secondary);
+  line-height:1.45;
+}
+
+.callout-banner{
+  background:var(--primary-dark);
+  color:#FFFFFF;
+  border-radius:var(--radius-lg);
+  padding:clamp(20px,2.6vh,30px) clamp(24px,3vw,38px);
+  display:grid;
+  gap:8px;
+  box-shadow:var(--shadow-card);
+}
+.callout-banner.hot{
+  background:linear-gradient(135deg,#99162C,#C81E3A);
+}
+.callout-label{
+  font-size:.82em;
+  font-weight:800;
+  color:#FFE08A;
+  letter-spacing:.03em;
+}
+.callout-text{
+  font-size:1.15em;
+  font-weight:800;
+  line-height:1.5;
+  color:#FFFFFF;
+}
+
+.mini-3-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(14px,1.8vw,22px);
+}
+.mini-diag-card{
+  background:var(--surface);
+  border:2px solid var(--line);
+  border-radius:var(--radius-md);
+  padding:20px 22px;
+  display:grid;
+  gap:10px;
+  align-content:start;
+  box-shadow:var(--shadow-card);
+}
+.mini-diag-card.hot{
+  border-color:var(--hot-border);
+  background:#FFF9FA;
+}
+.mini-diag-card h3{
+  font-size:1em;
+  font-weight:900;
+  color:var(--primary-dark);
+}
+.mini-diag-card.hot h3{color:var(--hot)}
+.mini-diag-card p{
+  font-size:.88em;
+  color:var(--ink-secondary);
+  line-height:1.55;
+}
+
+/* Voices Slides (Slides 4 & 5) */
+.voices-3-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,2vw,26px);
+}
+.voices-2-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(14px,1.8vw,22px);
+}
+.voice-card{
+  background:var(--surface);
+  border:2px solid var(--line);
+  border-top:6px solid var(--primary);
+  border-radius:var(--radius-lg);
+  padding:clamp(20px,2.5vh,28px) clamp(20px,2.2vw,28px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+  box-shadow:var(--shadow-card);
+  transition:opacity .22s,transform .18s;
+}
+.voice-card.good{border-top-color:var(--good)}
+.voice-card.hot{border-top-color:var(--hot)}
+.voice-card.dim{opacity:.22}
+.voice-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.voice-who{
+  font-size:.84em;
+  font-weight:800;
+  color:var(--muted);
+}
+.voice-quote{
+  font-size:1.06em;
+  font-weight:800;
+  line-height:1.58;
+  color:var(--ink);
+}
+.voice-card.compact .voice-quote{
+  font-size:.96em;
+  line-height:1.52;
+}
+
+/* Diagnosis Cards (3-column big readable cards) */
+.diag-3-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,2vw,26px);
+}
+.diag-card{
+  background:var(--surface);
+  border:2px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:clamp(22px,2.8vh,32px) clamp(22px,2.2vw,28px);
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  box-shadow:var(--shadow-card);
+}
+.diag-card.good{
+  background:linear-gradient(180deg,var(--good-soft) 0%,#FFFFFF 40%);
+  border-color:var(--good-border);
+}
+.diag-card.warn{
+  background:linear-gradient(180deg,var(--hot-soft) 0%,#FFFFFF 40%);
+  border-color:var(--hot-border);
+}
+.diag-card.info{
+  background:linear-gradient(180deg,var(--primary-soft) 0%,#FFFFFF 40%);
+  border-color:var(--primary-border);
+}
+.diag-icon{
+  width:48px;
+  height:48px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-size:1.15em;
+  font-weight:900;
+  background:var(--primary-soft);
+  color:var(--primary-dark);
+}
+.diag-card.good .diag-icon{background:var(--good);color:#FFFFFF}
+.diag-card.warn .diag-icon{background:var(--hot);color:#FFFFFF}
+.diag-card.info .diag-icon{background:var(--primary);color:#FFFFFF}
+.diag-card h3{
+  font-size:1.12em;
+  font-weight:900;
+  line-height:1.35;
+  color:var(--ink);
+}
+.diag-card p{
+  font-size:.94em;
+  line-height:1.62;
+  color:var(--ink-secondary);
+}
+.diag-card em{
+  color:var(--hot);
+  font-weight:800;
+}
+.diag-card strong{
+  color:var(--primary-dark);
+  font-weight:900;
+}
+.diag-card.warn strong{color:var(--hot)}
+
+/* Action Plan Cards (Always Expanded for Effortless Large-Hall Reading) */
+.action-2x2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,2vw,24px);
+}
+.action-3-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,2vw,24px);
+}
+.action-2-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(18px,2.4vw,30px);
+}
+.plan-card{
+  background:var(--surface);
+  border:2px solid var(--line);
+  border-left:7px solid var(--primary);
+  border-radius:var(--radius-lg);
+  padding:clamp(20px,2.4vh,28px) clamp(22px,2.2vw,28px);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  box-shadow:var(--shadow-card);
+}
+.plan-card.priority{
+  border-left-color:var(--hot);
+}
+.plan-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.plan-num{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:.95em;
+  background:var(--primary);
+  color:#FFFFFF;
+  flex:none;
+}
+.plan-card.priority .plan-num{background:var(--hot)}
+.plan-title{
+  font-size:1.08em;
+  font-weight:900;
+  color:var(--ink);
+  line-height:1.3;
+}
+.plan-summary{
+  font-size:.96em;
+  font-weight:800;
+  color:var(--primary-dark);
+  line-height:1.45;
+  padding-bottom:10px;
+  border-bottom:1.5px dashed var(--line);
+}
+.plan-card.priority .plan-summary{color:var(--hot)}
+.plan-detail{
+  font-size:.9em;
+  color:var(--ink-secondary);
+  line-height:1.62;
+}
+.plan-detail strong{color:var(--ink);font-weight:900}
+
+/* Script Trigger Bar */
+.script-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
   gap:16px;
   flex-wrap:wrap;
-  margin-bottom:6px;
+  background:var(--hot-soft);
+  border:2px solid var(--hot-border);
+  border-radius:var(--radius-md);
+  padding:14px 22px;
 }
-.eyebrow span{color:var(--muted);letter-spacing:0;font-weight:600}
-.slide-head{display:grid;gap:6px}
-.slide-head .lead{font-size:clamp(14px,1.2vw,20px);color:var(--muted);line-height:1.5}
+.script-bar span{
+  font-size:.94em;
+  font-weight:800;
+  color:var(--ink);
+}
+.cta-btn{
+  background:var(--hot);
+  border-color:var(--hot);
+  color:#FFFFFF;
+  padding:11px 20px;
+  font-size:.9em;
+  border-radius:14px;
+}
+.cta-btn:hover{
+  background:#A8172F;
+  border-color:#A8172F;
+  color:#FFFFFF;
+}
 
-/* Toolbar & Nav (Template Preserved) */
-.toolbar{
-  position:fixed;top:22px;left:4.5vw;z-index:20;
-  display:flex;align-items:center;gap:8px;font-size:13px;
+/* Info Banner */
+.info-banner{
+  background:var(--primary-soft);
+  border:2px solid var(--primary-border);
+  border-radius:var(--radius-md);
+  padding:16px 24px;
+  font-size:.98em;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.5;
 }
-.toolbar button{padding:7px 12px;white-space:nowrap}
-.toolbar .help{
-  display:none;background:var(--paper);padding:7px 11px;
-  border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--muted);
-}
-.editing .help{display:block}
-.nav{
-  position:fixed;right:20px;top:50%;translate:0 -50%;z-index:20;
-  display:grid;justify-items:center;gap:12px;padding:13px 9px;
-  border:1px solid #ffffffaa;border-radius:22px;
-  background:#fbfdffdc;backdrop-filter:blur(16px);
-  box-shadow:0 10px 32px #233f6c24;font-size:14px;
-}
-.nav button{font-size:21px;padding:6px 10px}
-.nav .small{font-size:12px;padding:8px 5px}
-.progress{height:76px;width:6px;background:#dbe5f4;border-radius:6px;overflow:hidden}
-.progress i{display:block;background:var(--accent);width:100%;transition:height .25s ease}
-#status{position:fixed;bottom:20px;right:110px;font-size:12px;color:var(--muted);z-index:30}
+.info-banner strong{color:var(--primary-dark);font-weight:900}
 
-/* Cards & Grids */
-.card{
-  padding:clamp(16px,2vw,28px);
-  border:1px solid var(--line);
-  border-radius:22px;
-  background:#fbfdffea;
-  box-shadow:0 10px 30px #233f6c12;
-  min-width:0;
+/* Roadmap (Slide 13) */
+.road-3-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,2vw,26px);
 }
-.cols{display:grid;grid-template-columns:.95fr 1.2fr;align-items:start;gap:clamp(16px,2.2vw,30px);min-width:0}
-.cols-even{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);min-width:0}
-.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);min-width:0}
-.grid-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.5vw,20px);min-width:0}
-
-/* Pills / Controls */
-.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:clamp(13px,1.05vw,17px)}
-.controls button[aria-pressed=true],
-#edit[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
-.badge{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:4px 11px;border-radius:999px;font-size:.82em;font-weight:800;
-  background:#e6effc;color:var(--accent-dark);white-space:nowrap;
-}
-.badge.hot{background:var(--hot-bg);color:var(--hot-ink);border:1px solid #ff596444}
-.badge.good{background:var(--good-bg);color:var(--good-ink);border:1px solid #2ea45c44}
-.badge.warn{background:var(--warn-bg);color:#9a5204;border:1px solid #d9770644}
-
-/* Hero Slide */
-.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;align-items:center;gap:3vw}
-.hero-sub{font-size:clamp(18px,2vw,32px);color:var(--muted);margin-top:14px;line-height:1.45}
-.hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.jump-pill{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:10px 16px;border-radius:16px;font-size:clamp(13px,1.05vw,17px);
-  background:var(--paper);border:1px solid var(--line);
-}
-.jump-pill b{
-  display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;
-  background:#e6effc;color:var(--accent-dark);font-size:.85em;
-}
-.jump-pill.priority{border-color:#ff596466;background:#fff8f8}
-.jump-pill.priority b{background:var(--hot-bg);color:var(--hot-ink)}
-.hero-visual{display:grid;place-items:center}
-.hero-visual svg{width:min(100%,440px);height:auto;filter:drop-shadow(0 18px 34px #233f6c1e)}
-
-/* Slide 2: Interactive Score Chart */
-.chart-wrap{display:grid;grid-template-columns:.95fr 1.25fr;gap:clamp(16px,2.2vw,28px);align-items:stretch}
-.score-rows{display:grid;gap:12px}
-.score-item{
-  padding:12px 16px;border:1px solid var(--line);border-radius:18px;
-  background:#f8fbff;transition:border-color .2s,box-shadow .2s,transform .2s;
-  cursor:pointer;text-align:left;width:100%;display:grid;gap:8px;
-}
-.score-item:hover,.score-item.selected-metric{
-  border-color:var(--accent);box-shadow:0 8px 22px #4569ad20;background:var(--paper);
-}
-.score-item.lowest{border-color:#ff596466;background:#fff9f9}
-.score-item.lowest.selected-metric{border-color:var(--hot);box-shadow:0 8px 22px #ff596425}
-.score-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.score-title{font-weight:800;font-size:clamp(14px,1.12vw,19px);color:var(--ink)}
-.score-avg{font-weight:850;font-size:clamp(15px,1.2vw,20px);color:var(--accent-dark);font-variant-numeric:tabular-nums}
-.score-item.lowest .score-avg{color:var(--hot-ink)}
-.bars{display:grid;gap:6px}
-.bar-row{display:grid;grid-template-columns:52px 1fr 38px;align-items:center;gap:8px;font-size:.84em;transition:opacity .2s}
-.bar-row.dim{opacity:.24}
-.bar-label{color:var(--muted);font-weight:700;text-align:right}
-.bar-track{height:13px;border-radius:999px;background:#e5edf9;overflow:hidden;position:relative}
-.bar-fill{height:100%;border-radius:999px;transition:width .55s cubic-bezier(.22,1,.36,1)}
-.bar-fill.student{background:linear-gradient(90deg,#6c92d4,#4569ad)}
-.bar-fill.parent{background:linear-gradient(90deg,#f59e6c,#e6645a)}
-.bar-fill.teacher{background:linear-gradient(90deg,#59c080,#2ea45c)}
-.bar-val{font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
-.insight-panel{display:grid;align-content:space-between;gap:18px;padding:clamp(20px,2.4vw,32px)}
-.kpi-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.kpi-box{
-  padding:16px 14px;border-radius:18px;border:1px solid var(--line);background:#f5f9ff;text-align:center;
-}
-.kpi-box.alert{background:var(--hot-bg);border-color:#ff596455}
-.kpi-num{font-size:clamp(28px,2.7vw,44px);font-weight:900;color:var(--accent-dark);line-height:1.1}
-.kpi-box.alert .kpi-num{color:var(--hot-ink)}
-.kpi-lbl{font-size:clamp(13px,1.05vw,17px);color:var(--ink);margin-top:6px;font-weight:700;line-height:1.4}
-.diag-box{
-  padding:20px 24px;border-radius:20px;background:#eaf2ff;border-left:6px solid var(--accent);
-  display:grid;gap:10px;
-}
-.diag-box.alert{background:#fff1f2;border-left-color:var(--hot)}
-#metric-detail-title{font-size:clamp(18px,1.55vw,26px);font-weight:850;line-height:1.35;color:var(--accent-dark)}
-.diag-box.alert #metric-detail-title{color:var(--hot-ink)}
-#metric-detail-body{font-size:clamp(16px,1.3vw,22px);line-height:1.65;color:var(--ink);font-weight:600}
-.insight-note{font-size:clamp(13px,1vw,16px);color:var(--muted);line-height:1.45}
-
-/* Slide 3: Qualitative Voices */
-.voice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.5vw,20px);align-items:start}
-.voice-col{display:grid;gap:12px}
-.voice-col-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:10px 16px;border-radius:14px;font-weight:800;font-size:1.02em;
-}
-.voice-col-head.good{background:var(--good-bg);color:var(--good-ink);border:1px solid #2ea45c33}
-.voice-col-head.hot{background:var(--hot-bg);color:var(--hot-ink);border:1px solid #ff596433}
-.quote-card{
-  padding:14px 18px;border-radius:18px;border:1px solid var(--line);background:var(--paper);
-  display:grid;gap:6px;box-shadow:0 6px 18px #233f6c0e;transition:transform .18s,opacity .18s;
-}
-.quote-card:hover{transform:translateY(-2px)}
-.quote-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.82em;color:var(--muted);font-weight:700}
-.quote-text{font-size:.96em;line-height:1.5;color:var(--ink)}
-.quote-card.empty-note{text-align:center;color:var(--muted);padding:26px}
-
-/* Action Plan Cards (Interactive Reveal / Expand) */
-.action-card{
-  text-align:left;width:100%;padding:clamp(15px,1.7vw,24px);
-  border-radius:20px;border:1.5px solid var(--line);background:var(--paper);
-  display:grid;gap:8px;align-content:start;
-  box-shadow:0 8px 24px #233f6c10;
-}
-.action-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.action-card.open{border-color:var(--accent);background:#ffffff;box-shadow:0 12px 28px #4569ad22}
-.action-card.priority.open{border-color:var(--hot);box-shadow:0 12px 28px #ff59641f}
-.action-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.action-num{
-  display:inline-flex;align-items:center;gap:8px;font-weight:850;
-  font-size:clamp(15px,1.28vw,21px);color:var(--ink);
-}
-.action-num i{
-  font-style:normal;display:inline-grid;place-items:center;
-  width:28px;height:28px;border-radius:10px;background:#e4eefc;color:var(--accent-dark);font-size:.85em;flex:none;
-}
-.action-card.priority .action-num i{background:var(--hot-bg);color:var(--hot-ink)}
-.action-toggle{
-  font-size:.78em;color:var(--muted);padding:3px 9px;border-radius:999px;background:#eff4fc;flex:none;
-}
-.action-summary{font-weight:700;color:var(--accent-dark);font-size:.95em;line-height:1.45}
-.action-card.priority .action-summary{color:var(--hot-ink)}
-.action-detail{
-  font-size:.9em;color:var(--muted);line-height:1.55;
-  padding-top:8px;border-top:1px dashed var(--line);
-  display:none;
-}
-.action-card.open .action-detail,.editing .action-detail{display:block}
-.action-card.open .action-toggle{background:var(--accent);color:#fff}
-.action-card.priority.open .action-toggle{background:var(--hot);color:#fff}
-
-/* Diagnosis Banner */
-.diag-banner{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
-  padding:13px 20px;border-radius:18px;border:1px solid var(--line);background:#eef4fd;
-  font-size:.95em;
-}
-.diag-banner.hot{background:#fff3f4;border-color:#ff596444}
-.diag-banner .diag-text{flex:1;min-width:240px;line-height:1.5}
-.modal-btn{
-  background:var(--accent);color:#fff;border-color:var(--accent);
-  font-size:.88em;padding:9px 15px;white-space:nowrap;
-}
-.modal-btn:hover{background:var(--accent-dark);color:#fff}
-.modal-btn.soft{background:var(--paper);color:var(--accent-dark);border-color:var(--accent)}
-
-/* Slide 5 & 6 Split Layouts */
-.flow-box{
-  display:grid;gap:12px;
-}
-.flow-step{
-  display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;
-  padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#f7faff;
-}
-.flow-step.good{background:var(--good-bg);border-color:#2ea45c38}
-.flow-step.warn{background:#fff6f6;border-color:#ff596438}
-.flow-icon{
-  width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
-  font-weight:850;font-size:.95em;background:#e3edfc;color:var(--accent-dark);
-}
-.flow-step.good .flow-icon{background:#d4f3df;color:var(--good-ink)}
-.flow-step.warn .flow-icon{background:#ffe0e3;color:var(--hot-ink)}
-
-/* Reveal box (Template style) */
-.reveal{
-  background:linear-gradient(135deg,#4569ad20,#a0b5d238);
-  border:1.5px dashed var(--accent);
-  border-radius:18px;padding:16px 20px;text-align:left;width:100%;
-  display:grid;gap:6px;
-}
-.reveal .prompt{font-size:.85em;font-weight:800;color:var(--accent-dark);display:flex;justify-content:space-between;align-items:center}
-.reveal .answer{opacity:0;max-height:0;overflow:hidden;transition:opacity .25s,max-height .3s}
-.reveal.visible,.editing .reveal{background:var(--paper);border-style:solid}
-.reveal.visible .answer,.editing .reveal .answer{opacity:1;max-height:240px}
-
-/* Slide 8: Roadmap Matrix */
-.roadmap-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .road-card{
-  padding:16px 18px;border-radius:20px;border:1px solid var(--line);background:var(--paper);
-  display:grid;gap:10px;align-content:start;box-shadow:0 8px 22px #233f6c10;
+  background:var(--surface);
+  border:2px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:clamp(22px,2.6vh,30px) clamp(22px,2.2vw,28px);
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  box-shadow:var(--shadow-card);
+  transition:opacity .22s,transform .18s;
 }
-.road-card.dim{opacity:.25;filter:grayscale(.6)}
-.road-card ul{padding-left:1.2em;display:grid;gap:7px;line-height:1.45;font-size:.92em;color:var(--ink)}
-.road-card li strong{color:var(--accent-dark)}
-.closing-bar{
-  padding:14px 20px;border-radius:18px;background:linear-gradient(135deg,#2b4980,#4569ad);
-  color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+.road-card.dim{opacity:.22}
+.road-card h3{
+  font-size:1.12em;
+  font-weight:900;
+  color:var(--ink);
 }
-.closing-bar p{font-size:.96em;line-height:1.5;color:#eef4ff}
-.closing-bar strong{color:#ffe08a}
-.closing-bar button{background:#ffffff1c;color:#fff;border-color:#ffffff55;font-size:.86em}
-.closing-bar button:hover{background:#ffffff30;border-color:#fff}
+.road-card ul{
+  padding-left:1.15em;
+  display:grid;
+  gap:12px;
+  font-size:.92em;
+  line-height:1.55;
+  color:var(--ink-secondary);
+}
+.road-card li strong{color:var(--primary-dark);font-weight:900}
+.road-card[data-phase="early"] li strong{color:var(--hot)}
+.road-card[data-phase="coop"] li strong{color:var(--good)}
 
-/* Dialog Modal (Template Preserved) */
+/* Reflection Slide (Slide 14) */
+.reflect-box{
+  background:var(--surface);
+  border:2px solid var(--primary-border);
+  border-left:8px solid var(--primary);
+  border-radius:var(--radius-lg);
+  padding:clamp(22px,2.8vh,34px) clamp(26px,3vw,40px);
+  font-size:1.05em;
+  line-height:1.7;
+  color:var(--ink);
+  font-weight:700;
+  box-shadow:var(--shadow-card);
+}
+.reflect-2-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,2.2vw,28px);
+}
+.reflect-card{
+  background:var(--surface);
+  border:2px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:clamp(22px,2.6vh,30px);
+  display:grid;
+  gap:10px;
+  box-shadow:var(--shadow-card);
+}
+.reflect-card h3{
+  font-size:1.12em;
+  font-weight:900;
+  color:var(--primary-dark);
+}
+.reflect-card p{
+  font-size:.94em;
+  line-height:1.65;
+  color:var(--ink-secondary);
+}
+
+/* Ending Slide (Slide 15) */
+.ending-wrap{
+  text-align:center;
+  display:grid;
+  place-items:center;
+  gap:20px;
+}
+.ending-wrap h1{
+  font-size:calc(clamp(54px,7.5vw,124px) * var(--scale));
+  font-weight:900;
+  letter-spacing:-.04em;
+  color:var(--ink);
+}
+.ending-sub{
+  font-size:calc(clamp(20px,2vw,32px) * var(--scale));
+  font-weight:700;
+  color:var(--primary);
+}
+
+/* Bottom Navigation Dock */
+.dock{
+  position:fixed;
+  bottom:16px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:30;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.95);
+  border:1.5px solid var(--line-strong);
+  box-shadow:var(--shadow-float);
+  backdrop-filter:blur(12px);
+  max-width:calc(100vw - 24px);
+  flex-wrap:nowrap;
+  overflow-x:auto;
+}
+.dock button{
+  padding:7px 13px;
+  border-radius:999px;
+  font-size:14px;
+  border:1px solid var(--line);
+  white-space:nowrap;
+}
+.dock .nav-arrow{
+  font-size:17px;
+  padding:6px 14px;
+  background:var(--primary);
+  color:#FFFFFF;
+  border-color:var(--primary);
+}
+.dock .nav-arrow:hover:not(:disabled){
+  background:var(--primary-dark);
+  border-color:var(--primary-dark);
+}
+.dock .counter{
+  font-size:15px;
+  font-weight:900;
+  color:var(--ink);
+  min-width:68px;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.dock-sep{
+  width:1.5px;
+  height:22px;
+  background:var(--line);
+  flex:none;
+}
+.dock button.active-tool{
+  background:var(--primary-soft);
+  border-color:var(--primary);
+  color:var(--primary-dark);
+}
+
+/* Presenter Notes Drawer (S key) */
+.presenter-drawer{
+  position:fixed;
+  right:20px;
+  bottom:78px;
+  width:min(440px,calc(100vw - 40px));
+  background:#111D30;
+  color:#F1F5FB;
+  border-radius:20px;
+  padding:18px 20px;
+  box-shadow:0 20px 50px rgba(10,20,38,0.38);
+  z-index:35;
+  display:none;
+  flex-direction:column;
+  gap:12px;
+}
+.presenter-drawer.open{display:flex}
+.presenter-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid rgba(255,255,255,0.14);
+  padding-bottom:10px;
+}
+.presenter-top strong{color:#8AB8FF;font-size:15px}
+.presenter-timer{
+  font-variant-numeric:tabular-nums;
+  font-weight:800;
+  font-size:15px;
+  color:#FFE08A;
+}
+.presenter-body{
+  font-size:15px;
+  line-height:1.6;
+  color:#E5EEFA;
+}
+.presenter-next{
+  font-size:13px;
+  color:#9DB2CE;
+  border-top:1px solid rgba(255,255,255,0.12);
+  padding-top:8px;
+}
+.presenter-top button{
+  background:rgba(255,255,255,0.12);
+  color:#FFFFFF;
+  border-color:rgba(255,255,255,0.25);
+  padding:4px 10px;
+  font-size:12px;
+}
+
+/* Status Toast */
+.toast{
+  position:fixed;
+  top:18px;
+  right:24px;
+  background:#111D30;
+  color:#FFFFFF;
+  padding:10px 16px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:700;
+  z-index:50;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .22s;
+}
+.toast.show{opacity:1}
+
+/* Modals (Communication Script & Slide Overview) */
 dialog{
-  width:min(880px,92vw);max-height:90dvh;overflow:auto;
-  border:1px solid var(--line);border-radius:26px;background:var(--paper);
-  color:var(--ink);padding:26px 28px;box-shadow:0 30px 80px #202d4366;
+  width:min(920px,92vw);
+  max-height:88dvh;
+  overflow:auto;
+  border:2px solid var(--line-strong);
+  border-radius:26px;
+  background:var(--surface);
+  color:var(--ink);
+  padding:28px 32px;
+  box-shadow:0 30px 80px rgba(15,29,51,0.35);
 }
-dialog::backdrop{background:#202d438f;backdrop-filter:blur(5px)}
-.modal-top{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line);
+dialog::backdrop{
+  background:rgba(15,29,51,0.58);
+  backdrop-filter:blur(4px);
 }
-.modal-top h3{font-size:clamp(19px,1.9vw,28px);color:var(--accent-dark)}
-.close{font-size:20px;padding:6px 12px}
-.modal-body{display:grid;gap:14px;font-size:clamp(15px,1.25vw,20px);line-height:1.65}
-.script-bubble{
-  padding:18px 22px;border-radius:18px;background:#f0f6ff;
-  border-left:5px solid var(--accent);font-weight:700;color:var(--ink);
+.modal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding-bottom:14px;
+  margin-bottom:18px;
+  border-bottom:2px solid var(--line);
 }
-.modal-list{padding-left:1.3em;display:grid;gap:8px}
+.modal-head h3{
+  font-size:clamp(20px,1.9vw,30px);
+  font-weight:900;
+  color:var(--primary-dark);
+}
+.modal-close{font-size:18px;padding:6px 14px}
+.modal-body{
+  display:grid;
+  gap:16px;
+  font-size:clamp(17px,1.35vw,22px);
+  line-height:1.65;
+}
+.script-quote{
+  background:var(--primary-soft);
+  border-left:6px solid var(--primary);
+  border-radius:16px;
+  padding:20px 24px;
+  font-weight:800;
+  color:var(--ink);
+}
+.modal-list{
+  padding-left:1.25em;
+  display:grid;
+  gap:10px;
+}
 
-/* Slide 9: Ending */
-.slide.ending{place-items:center;text-align:center;padding:40px}
-.slide.ending h1{font-size:clamp(48px,7.2vw,124px);letter-spacing:-.04em;color:var(--ink)}
-
-/* Edit Mode (Template Preserved) */
-.editing [data-move]{cursor:move;touch-action:none}
-.editing [data-move]:hover{outline:2px dashed var(--accent)}
-.editing .selected{outline:3px solid var(--hot)!important;outline-offset:4px}
-.editing [contenteditable=true]{outline:3px solid var(--good)!important;cursor:text!important;touch-action:auto;user-select:text}
-.editing .floating{animation-play-state:paused}
-.slide:not(.active) *{animation-play-state:paused!important}
-
-@media(max-width:960px){
-  .slide{padding:78px 72px 26px 18px;align-content:start}
-  .toolbar{left:18px;flex-wrap:wrap;max-width:calc(100vw - 90px)}
-  .nav{right:8px}
-  .hero-grid,.chart-wrap,.cols,.cols-even,.voice-grid,.grid-3,.grid-4,.roadmap-list{grid-template-columns:1fr}
-  .hero-visual svg{width:min(100%,280px)}
+/* Overview Grid inside Modal */
+.overview-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
 }
-@media(prefers-reduced-motion:reduce){.floating,.slide.active{animation:none}}
+.ov-item{
+  text-align:left;
+  padding:14px 16px;
+  border-radius:16px;
+  border:1.5px solid var(--line);
+  background:var(--surface-soft);
+  display:grid;
+  gap:6px;
+}
+.ov-item.current{
+  border-color:var(--primary);
+  background:var(--primary-soft);
+}
+.ov-num{font-size:13px;font-weight:900;color:var(--primary)}
+.ov-title{font-size:15px;font-weight:800;color:var(--ink);line-height:1.35}
+.ov-sub{font-size:13px;color:var(--muted)}
+
+/* Inline Edit Mode */
+.editing [data-editable]{
+  outline:2px dashed var(--primary);
+  outline-offset:3px;
+  border-radius:8px;
+}
+.editing [contenteditable="true"]{
+  outline:3px solid var(--good);
+  background:#F2FFF7;
+}
+
+/* Responsive */
+@media(max-width:1024px){
+  .slide{justify-content:flex-start;padding:24px 20px 92px}
+  .hero-layout,.kpi-hero-grid,.mini-3-grid,.voices-3-grid,.voices-2-grid,.diag-3-grid,.action-2x2,.action-3-grid,.action-2-grid,.road-3-grid,.reflect-2-grid,.overview-grid{
+    grid-template-columns:1fr;
+  }
+  .hero-toc{grid-template-columns:1fr}
+  .hero-art svg{width:min(100%,260px)}
+  .bar-row{grid-template-columns:68px 1fr 52px}
+}
+@media(prefers-reduced-motion:reduce){
+  .slide.active,.bar-fill,.top-progress i{animation:none;transition:none}
+}
 </style>
 </head>
-<body class="">
+<body>
 
-<div class="toolbar">
-  <button id="screen-awake" type="button" data-state="active" title="발표자료가 보이는 동안 화면이 꺼지지 않도록 유지합니다.">화면 유지 중</button>
-  <button id="edit" type="button" aria-pressed="false">편집 OFF</button>
-  <button id="save" type="button">HTML 저장</button>
-  <span class="help">드래그: 이동 · 방향키: 1px / Shift: 10px · Ctrl+더블클릭: 글 수정 · Esc: 종료</span>
-</div>
+<div class="top-progress" aria-hidden="true"><i id="progress-bar"></i></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<nav class="nav" aria-label="슬라이드 이동">
-  <button id="prev" type="button" aria-label="이전 슬라이드">↑</button>
-  <output id="counter" aria-live="polite">1 / 9</output>
-  <div class="progress" aria-hidden="true"><i style="height: 11.11%;"></i></div>
-  <button id="next" type="button" aria-label="다음 슬라이드">↓</button>
-  <button id="fullscreen" type="button" class="small">전체 화면</button>
-</nav>
-<div id="status" role="status"></div>
+<main id="deck">
 
-<main>
-
-<!-- SLIDE 1: HERO -->
-<section class="slide hero active" id="s1" aria-hidden="false">
-  <div class="hero-grid">
-    <div>
-      <div class="eyebrow" data-move="">2026 SCHOOL EVALUATION<span style="color: rgb(73, 96, 130); font-size: clamp(11px, 0.95vw, 15px);">강북중학교</span></div>
-      <h1 data-move="" class="">2026학년도<br>생활안전부<div>학교평가 피드백</div></h1>
-      <p class="hero-sub" data-move="">- 학교평가 결과, 개선 방안 중심으로</p>
-      <div class="hero-pills" data-move="">
-        <button type="button" class="jump-pill" data-jump="1"><b>01</b> 평점 · 인식 격차</button>
-        <button type="button" class="jump-pill" data-jump="2"><b>02</b> 서술형 주요 의견</button>
-        <button type="button" class="jump-pill priority" data-jump="3"><b>03</b> 학교폭력 대응 (최우선)</button>
-        <button type="button" class="jump-pill" data-jump="4"><b>04</b> 학생자치 활성화</button>
-        <button type="button" class="jump-pill" data-jump="5"><b>05</b> 공동체 생활지도</button>
-        <button type="button" class="jump-pill" data-jump="6"><b>06</b> 생활·안전 환경</button>
+<!-- SLIDE 1: COVER -->
+<section class="slide active" id="s1" data-title="표지" data-sub="2026학년도 생활안전부 학교평가 피드백" data-note="안녕하십니까. 강북중학교 생활안전부입니다. 2026학년도 학교평가 결과를 바탕으로 학생·학부모·교원의 목소리를 돌아보고, 차년도 구체적인 개선 방안을 공유드리겠습니다.">
+  <div class="slide-inner">
+    <div class="hero-layout">
+      <div>
+        <div class="hero-school" data-editable>2026 SCHOOL EVALUATION · 강북중학교</div>
+        <h1 class="hero-h1" data-editable>2026학년도<br><span>생활안전부</span><br>학교평가 피드백</h1>
+        <p class="hero-lead" data-editable>- 학교평가 결과, 개선 방안 중심으로</p>
+        <div class="hero-toc">
+          <button type="button" class="toc-btn" data-jump="1"><b>01</b> 평점 · 인식 격차</button>
+          <button type="button" class="toc-btn" data-jump="3"><b>02</b> 서술형 주요 의견</button>
+          <button type="button" class="toc-btn hot" data-jump="5"><b>03</b> 학교폭력 대응 (최우선)</button>
+          <button type="button" class="toc-btn" data-jump="7"><b>04</b> 학생자치 활성화</button>
+          <button type="button" class="toc-btn" data-jump="9"><b>05</b> 공동체 생활지도</button>
+          <button type="button" class="toc-btn" data-jump="11"><b>06</b> 생활·안전 환경</button>
+        </div>
       </div>
-    </div>
-    <div class="hero-visual" data-move="">
-      <svg class="floating" viewBox="0 0 420 400" role="img" aria-label="안전하고 신뢰받는 학교 공동체 일러스트">
-        <defs>
-          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#e8f1ff"></stop>
-            <stop offset="100%" stop-color="#c6daf8"></stop>
-          </linearGradient>
-          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#5a80c7"></stop>
-            <stop offset="100%" stop-color="#345a99"></stop>
-          </linearGradient>
-        </defs>
-        <circle cx="210" cy="200" r="168" fill="url(#g1)" opacity=".85"></circle>
-        <circle cx="210" cy="200" r="132" fill="#fbfdff" stroke="#c8d6e9" stroke-width="2" stroke-dasharray="8 8"></circle>
-        <!-- Shield -->
-        <path d="M210 72 L302 108 V192 C302 256 262 302 210 326 C158 302 118 256 118 192 V108 Z" fill="url(#g2)"></path>
-        <path d="M210 90 L286 120 V190 C286 244 252 284 210 306 C168 284 134 244 134 190 V120 Z" fill="#fbfdff"></path>
-        <!-- Mini bar chart inside shield -->
-        <rect x="164" y="198" width="22" height="58" rx="6" fill="#6c92d4"></rect>
-        <rect x="199" y="176" width="22" height="80" rx="6" fill="#4569AD"></rect>
-        <rect x="234" y="148" width="22" height="108" rx="6" fill="#2ea45c"></rect>
-        <path d="M162 184 L210 156 L256 130" fill="none" stroke="#FF5964" stroke-width="5" stroke-linecap="round"></path>
-        <circle cx="256" cy="130" r="7" fill="#FF5964"></circle>
-        <!-- Floating badges -->
-        <g transform="translate(34,76)">
-          <rect width="112" height="44" rx="14" fill="#fbfdff" stroke="#c8d6e9" stroke-width="2"></rect>
-          <circle cx="22" cy="22" r="7" fill="#FF5964"></circle>
-          <text x="38" y="27" font-size="14" font-weight="800" fill="#202D43">신뢰·절차</text>
-        </g>
-        <g transform="translate(274,274)">
-          <rect width="116" height="44" rx="14" fill="#fbfdff" stroke="#c8d6e9" stroke-width="2"></rect>
-          <circle cx="22" cy="22" r="7" fill="#2ea45c"></circle>
-          <text x="38" y="27" font-size="14" font-weight="800" fill="#202D43">소통·공정</text>
-        </g>
-      </svg>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 400">
+          <defs>
+            <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E6F0FF"/>
+              <stop offset="100%" stop-color="#C6DCF9"/>
+            </linearGradient>
+            <linearGradient id="hg2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2E63BD"/>
+              <stop offset="100%" stop-color="#123673"/>
+            </linearGradient>
+          </defs>
+          <circle cx="210" cy="200" r="168" fill="url(#hg1)"/>
+          <circle cx="210" cy="200" r="134" fill="#FFFFFF" stroke="#B7CCE8" stroke-width="2.5" stroke-dasharray="8 8"/>
+          <path d="M210 68 L304 106 V194 C304 258 263 305 210 330 C157 305 116 258 116 194 V106 Z" fill="url(#hg2)"/>
+          <path d="M210 88 L286 118 V192 C286 246 252 286 210 308 C168 286 134 246 134 192 V118 Z" fill="#FFFFFF"/>
+          <rect x="160" y="198" width="24" height="60" rx="6" fill="#5A89D6"/>
+          <rect x="198" y="174" width="24" height="84" rx="6" fill="#1D4E9E"/>
+          <rect x="236" y="144" width="24" height="114" rx="6" fill="#157A42"/>
+          <path d="M160 184 L210 154 L256 126" fill="none" stroke="#C81E3A" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="256" cy="126" r="8" fill="#C81E3A"/>
+          <g transform="translate(26,72)">
+            <rect width="122" height="48" rx="14" fill="#FFFFFF" stroke="#C9D7EA" stroke-width="2"/>
+            <circle cx="24" cy="24" r="8" fill="#C81E3A"/>
+            <text x="42" y="30" font-size="16" font-weight="800" fill="#0F1D33">신뢰·절차</text>
+          </g>
+          <g transform="translate(246,276)">
+            <rect width="132" height="48" rx="14" fill="#FFFFFF" stroke="#C9D7EA" stroke-width="2"/>
+            <circle cx="24" cy="24" r="8" fill="#157A42"/>
+            <text x="42" y="30" font-size="16" font-weight="800" fill="#0F1D33">소통·공정</text>
+          </g>
+        </svg>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- SLIDE 2: QUANTITATIVE SCORES -->
-<section class="slide" id="s2" aria-hidden="true" inert="">
-  <div class="slide-head" data-move="">
-    <div class="eyebrow">01 · QUANTITATIVE RESULT <span>정량 평가 결과 및 체감 격차 진단</span></div>
-    <h2>생활안전부 3개 지표 평점 비교</h2>
-  </div>
+<!-- SLIDE 2: TOPIC 01 (1/2) QUANTITATIVE SCORES CHART -->
+<section class="slide" id="s2" data-title="01 · 정량 평가 결과 (1/2)" data-sub="생활안전부 3개 지표 평점 비교" data-note="먼저 정량 평가 결과입니다. 18번 학생자치, 19번 생활규약, 22번 학교폭력 세 문항 모두 교원 평점은 4.9점으로 매우 높으나, 학생과 학부모는 4.1~4.2점 수준입니다. 특히 22번 학교폭력 영역은 평균 4.37로 전교 공동 최하위입니다.">
+  <div class="slide-inner">
+    <header class="topic-header">
+      <div class="topic-meta">
+        <div class="topic-tag-group">
+          <span class="topic-num">01 · 정량 평가 결과</span>
+          <span class="topic-sublabel">정량 평가 결과 및 체감 격차 진단</span>
+        </div>
+        <div class="step-pills" aria-label="주제 내 단계">
+          <button type="button" class="step-pill current" data-jump="1">1 / 2 · 평점 그래프</button>
+          <button type="button" class="step-pill" data-jump="2">2 / 2 · 격차 진단</button>
+        </div>
+      </div>
+      <h2 class="topic-title" data-editable>생활안전부 3개 지표 평점 비교</h2>
+    </header>
 
-  <div class="controls" id="score-filters" data-move="">
-    <button type="button" data-filter="all" aria-pressed="true">전체 비교</button>
-    <button type="button" data-filter="student" aria-pressed="false">학생 (4.1)</button>
-    <button type="button" data-filter="parent" aria-pressed="false">학부모 (4.1~4.2)</button>
-    <button type="button" data-filter="teacher" aria-pressed="false">교원 (4.9)</button>
-    <button type="button" data-filter="gap" aria-pressed="false">인식 격차 강조</button>
-  </div>
-
-  <div class="chart-wrap">
-    <div class="score-rows" data-move="">
-      <button type="button" class="score-item" data-metric="m18">
-        <div class="score-top">
-          <span class="score-title">18. 학생자치를 통한 민주시민교육 활성화</span>
-          <span class="score-avg">평균 4.40</span>
-        </div>
-        <div class="bars">
-          <div class="bar-row" data-group="student"><span class="bar-label">학생</span><div class="bar-track"><div class="bar-fill student" style="width:82%"></div></div><span class="bar-val">4.1</span></div>
-          <div class="bar-row" data-group="parent"><span class="bar-label">학부모</span><div class="bar-track"><div class="bar-fill parent" style="width:84%"></div></div><span class="bar-val">4.2</span></div>
-          <div class="bar-row" data-group="teacher"><span class="bar-label">교원</span><div class="bar-track"><div class="bar-fill teacher" style="width:98%"></div></div><span class="bar-val">4.9</span></div>
-        </div>
-      </button>
-
-      <button type="button" class="score-item" data-metric="m19">
-        <div class="score-top">
-          <span class="score-title">19. 공동체형 인성교육 내실화 (생활규약)</span>
-          <span class="score-avg">평균 4.40</span>
-        </div>
-        <div class="bars">
-          <div class="bar-row" data-group="student"><span class="bar-label">학생</span><div class="bar-track"><div class="bar-fill student" style="width:82%"></div></div><span class="bar-val">4.1</span></div>
-          <div class="bar-row" data-group="parent"><span class="bar-label">학부모</span><div class="bar-track"><div class="bar-fill parent" style="width:84%"></div></div><span class="bar-val">4.2</span></div>
-          <div class="bar-row" data-group="teacher"><span class="bar-label">교원</span><div class="bar-track"><div class="bar-fill teacher" style="width:98%"></div></div><span class="bar-val">4.9</span></div>
-        </div>
-      </button>
-
-      <button type="button" class="score-item lowest selected-metric" data-metric="m22">
-        <div class="score-top">
-          <span class="score-title">22. 학교폭력 예방 및 대응 강화 <span class="badge hot">전교 공동 최하위</span></span>
-          <span class="score-avg">평균 4.37</span>
-        </div>
-        <div class="bars">
-          <div class="bar-row" data-group="student"><span class="bar-label">학생</span><div class="bar-track"><div class="bar-fill student" style="width:82%"></div></div><span class="bar-val">4.1</span></div>
-          <div class="bar-row" data-group="parent"><span class="bar-label">학부모</span><div class="bar-track"><div class="bar-fill parent" style="width:82%"></div></div><span class="bar-val">4.1</span></div>
-          <div class="bar-row" data-group="teacher"><span class="bar-label">교원</span><div class="bar-track"><div class="bar-fill teacher" style="width:98%"></div></div><span class="bar-val">4.9</span></div>
-        </div>
-      </button>
+    <div class="filter-bar" id="score-filters">
+      <button type="button" data-filter="all" aria-pressed="true">전체 비교</button>
+      <button type="button" data-filter="student" aria-pressed="false">학생 (4.1)</button>
+      <button type="button" data-filter="parent" aria-pressed="false">학부모 (4.1~4.2)</button>
+      <button type="button" data-filter="teacher" aria-pressed="false">교원 (4.9)</button>
     </div>
 
-    <div class="card insight-panel" data-move="">
-      <div class="kpi-strip">
-        <div class="kpi-box alert">
-          <div class="kpi-num">0.8점</div>
-          <div class="kpi-lbl">교원(4.9) vs 학생·학부모(4.1) 최대 격차</div>
+    <div class="score-board">
+      <div class="metric-card">
+        <div class="metric-head">
+          <div class="metric-name" data-editable>18. 학생자치를 통한 민주시민교육 활성화</div>
+          <div class="metric-avg">평균 4.40</div>
         </div>
-        <div class="kpi-box">
-          <div class="kpi-num">4.37</div>
-          <div class="kpi-lbl">22번 학폭 영역 (25개 중 공동 최하위)</div>
+        <div class="bars-grid">
+          <div class="bar-row" data-group="student"><span class="bar-who">학생</span><div class="bar-track"><div class="bar-fill student" style="width:82%"></div></div><span class="bar-num">4.1</span></div>
+          <div class="bar-row" data-group="parent"><span class="bar-who">학부모</span><div class="bar-track"><div class="bar-fill parent" style="width:84%"></div></div><span class="bar-num">4.2</span></div>
+          <div class="bar-row" data-group="teacher"><span class="bar-who">교원</span><div class="bar-track"><div class="bar-fill teacher" style="width:98%"></div></div><span class="bar-num">4.9</span></div>
         </div>
       </div>
 
-      <div class="diag-box alert" id="metric-detail">
-        <strong id="metric-detail-title">핵심 진단 · 교원(4.9) vs 학생·학부모(4.1~4.2)</strong>
-        <p id="metric-detail-body">학교 내부의 노력이 학생·학부모에게 충분히 체감되지 않으므로,<div>"보이는 공유"와 "사전 절차 안내"가 이 격차 해소에 필요합니다.</div></p>
+      <div class="metric-card">
+        <div class="metric-head">
+          <div class="metric-name" data-editable>19. 공동체형 인성교육 내실화 (생활규약)</div>
+          <div class="metric-avg">평균 4.40</div>
+        </div>
+        <div class="bars-grid">
+          <div class="bar-row" data-group="student"><span class="bar-who">학생</span><div class="bar-track"><div class="bar-fill student" style="width:82%"></div></div><span class="bar-num">4.1</span></div>
+          <div class="bar-row" data-group="parent"><span class="bar-who">학부모</span><div class="bar-track"><div class="bar-fill parent" style="width:84%"></div></div><span class="bar-num">4.2</span></div>
+          <div class="bar-row" data-group="teacher"><span class="bar-who">교원</span><div class="bar-track"><div class="bar-fill teacher" style="width:98%"></div></div><span class="bar-num">4.9</span></div>
+        </div>
       </div>
 
-      <p class="insight-note"><br></p>
+      <div class="metric-card lowest">
+        <div class="metric-head">
+          <div class="metric-name" data-editable>22. 학교폭력 예방 및 대응 강화 <span class="badge hot">전교 공동 최하위</span></div>
+          <div class="metric-avg">평균 4.37</div>
+        </div>
+        <div class="bars-grid">
+          <div class="bar-row" data-group="student"><span class="bar-who">학생</span><div class="bar-track"><div class="bar-fill student" style="width:82%"></div></div><span class="bar-num">4.1</span></div>
+          <div class="bar-row" data-group="parent"><span class="bar-who">학부모</span><div class="bar-track"><div class="bar-fill parent" style="width:82%"></div></div><span class="bar-num">4.1</span></div>
+          <div class="bar-row" data-group="teacher"><span class="bar-who">교원</span><div class="bar-track"><div class="bar-fill teacher" style="width:98%"></div></div><span class="bar-num">4.9</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- SLIDE 3: QUALITATIVE OPINIONS -->
-<section class="slide" id="s3" aria-hidden="true" inert="">
-  <div class="slide-head" data-move="">
-    <div class="eyebrow">02 · QUALITATIVE VOICES <span>서술형 평가 주요 의견 (담당 문항 + 자유 서술식)</span></div>
-    <h2>현장의 목소리: 칭찬받은 점 vs 개선이 필요한 점</h2>
-  </div>
-
-  <div class="controls" id="voice-tabs" data-move="">
-    <button type="button" data-cat="all" aria-pressed="false">전체 핵심</button>
-    <button type="button" data-cat="violence" aria-pressed="false">학교폭력 (22번)</button>
-    <button type="button" data-cat="autonomy" aria-pressed="false">학생자치 (18번)</button>
-    <button type="button" data-cat="guidance" aria-pressed="false">생활지도 (19번)</button>
-    <button type="button" data-cat="env" aria-pressed="true">생활·안전 환경</button>
-  </div>
-
-  <div class="voice-grid" data-move="">
-    <div class="voice-col">
-      <div class="voice-col-head good"><span>긍정 평가 · 유지할 강점</span><span id="good-count">0건</span></div>
-      <div id="good-list" class="voice-col"><div class="quote-card empty-note">해당 영역의 별도 긍정 서술 없음 (환경 개선 요청 중심)</div></div>
-    </div>
-    <div class="voice-col">
-      <div class="voice-col-head hot"><span>개선 요구 · 해결할 과제</span><span id="hot-count">2건</span></div>
-      <div id="hot-list" class="voice-col"><div class="quote-card"><div class="quote-meta"><span>학부모 · 자유 서술</span><span class="badge hot">복장·체육복</span></div><div class="quote-text">"체육복·후드자켓 사이즈가 없어 학기 중 구매 불가. 날이 추운데 바지가 작아 반바지를 입는다."</div></div><div class="quote-card"><div class="quote-meta"><span>학생 · 학부모 · 자유</span><span class="badge hot">안전·질서</span></div><div class="quote-text">"신발장 혼잡(안전 우려) ·&nbsp;<span style="font-size: 0.96em;">실내화 구비 요청 ·&nbsp;</span><div><span style="font-size: 0.96em;">자전거 안전교육 희망 ·&nbsp;</span></div><div><span style="font-size: 0.96em;">급식 줄 번호순으로 해주세요, 밥 먹을 친구 없어요.</span></div></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- SLIDE 4: ACTION PLAN 1 - SCHOOL VIOLENCE -->
-<section class="slide" id="s4" aria-hidden="true" inert="">
-  <div class="slide-head" data-move="">
-    <div class="eyebrow">03 · ACTION PLAN 1 <span class="badge hot">최우선 과제 · 22번 학교폭력 예방 및 대응</span></div>
-    <h2>학교폭력: <strong>"사전 안내 · 선제 공유 · 가정 협력"</strong>으로 신뢰 회복</h2>
-  </div>
-
-  <div class="cols">
-    <div class="card flow-box" data-move="">
-      <h3>현황 및 진단</h3>
-      <div class="flow-step warn">
-        <div class="flow-icon">!</div>
-        <div>
-          <strong>가장 첨예하고 감정 소모가 큰 민원 영역</strong>
-          <p style="font-size:.9em;color:var(--muted);margin-top:4px">22번 평점 <strong>4.37(전교 공동 최하위)</strong>. 학생·학부모 모두가 가장 민감하게 반응하는 핵심 현안</p>
+<!-- SLIDE 3: TOPIC 01 (2/2) QUANTITATIVE GAP DIAGNOSIS -->
+<section class="slide" id="s3" data-title="01 · 정량 평가 결과 (2/2)" data-sub="체감 격차 핵심 진단" data-note="핵심은 0.8점에 달하는 인식 격차입니다. 학교 내부의 노력이 학생과 학부모에게 충분히 체감되지 않고 있어, 보이는 공유와 사전 절차 안내가 격차 해소의 핵심 열쇠입니다.">
+  <div class="slide-inner">
+    <header class="topic-header">
+      <div class="topic-meta">
+        <div class="topic-tag-group">
+          <span class="topic-num">01 · 정량 평가 결과</span>
+          <span class="topic-sublabel">정량 평가 결과 및 체감 격차 진단</span>
+        </div>
+        <div class="step-pills" aria-label="주제 내 단계">
+          <button type="button" class="step-pill" data-jump="1">1 / 2 · 평점 그래프</button>
+          <button type="button" class="step-pill current hot" data-jump="2">2 / 2 · 격차 진단</button>
         </div>
       </div>
-      <div class="flow-step warn">
-        <div class="flow-icon">!</div>
-        <div>
-          <strong>절차 이해 부족과 초기 소통 공백</strong>
-          <p style="font-size:.9em;color:var(--muted);margin-top:4px">학생은 <em>“가해자만 편하다”</em>, 학부모는 <em>“사전 통보 없는 일방적 회부”</em>로 인식하여 양측 불신 발생</p>
+      <h2 class="topic-title" data-editable>생활안전부 3개 지표 평점 비교</h2>
+    </header>
+
+    <div class="kpi-hero-grid">
+      <div class="kpi-big-card hot">
+        <div class="kpi-figure">0.8점</div>
+        <div class="kpi-desc">
+          <strong data-editable>교원(4.9) vs 학생·학부모(4.1) 최대 격차</strong>
+          <p data-editable>학교 내부의 노력과 외부 체감도 사이의 간극</p>
         </div>
       </div>
-      <div class="flow-step">
-        <div class="flow-icon">i</div>
-        <div>
-          <strong>학교 단독 조치의 구조적 한계</strong>
-          <p style="font-size:.9em;color:var(--muted);margin-top:4px">학교의 지도·강제 범위가 제한적이므로, 가정의 책임 있는 확인과 연속적 지도가 필수적</p>
+      <div class="kpi-big-card">
+        <div class="kpi-figure">4.37</div>
+        <div class="kpi-desc">
+          <strong data-editable>22번 학교폭력 영역 (25개 중 공동 최하위)</strong>
+          <p data-editable>학생(4.1)·학부모(4.1) 모두 가장 민감하게 반응</p>
         </div>
       </div>
-      <button type="button" class="modal-btn" data-modal="modal-violence-script" style="width:100%;margin-top:2px">가정 공유 소통 예시 보기</button>
     </div>
 
-    <div class="flow-box" data-move="">
-      <div class="controls" style="justify-content:space-between">
-        <h3>이렇게 실행하겠습니다</h3>
-        <button type="button" class="modal-btn soft" data-expand-all="#s4">전체 접기</button>
+    <div class="callout-banner hot">
+      <div class="callout-label">핵심 진단 · 교원(4.9) vs 학생·학부모(4.1~4.2)</div>
+      <div class="callout-text" data-editable>학교 내부의 노력이 학생·학부모에게 충분히 체감되지 않으므로, "보이는 공유"와 "사전 절차 안내"가 이 격차 해소에 필요합니다.</div>
+    </div>
+
+    <div class="mini-3-grid">
+      <div class="mini-diag-card">
+        <h3>18번 · 학생자치 (평균 4.40)</h3>
+        <p data-editable>학생회 활동은 크게 늘었으나 일반 학생에게 성과가 보이는 전달 경로 확충이 핵심입니다.</p>
       </div>
-
-      <button type="button" class="action-card priority open" aria-expanded="true">
-        <div class="action-head">
-          <span class="action-num"><i>1</i>학기 초 '절차 요약서' 사전 배포</span>
-          <span class="action-toggle">접기</span>
-        </div>
-        <div class="action-summary">예방교육과 별개로 학교폭력 범위·진행 절차 안내문 공유</div>
-        <div class="action-detail">학기 초에 학교폭력의 법적 범위와 사안 처리 절차를 알기 쉽게 정리해&nbsp;<div>사전 배포함으로써, 절차적 오해에서 비롯되는 민원을 선제적으로 줄이겠습니다.</div></div>
-      </button>
-
-      <button type="button" class="action-card priority open" aria-expanded="true">
-        <div class="action-head">
-          <span class="action-num"><i>2</i>반복 갈등 시 가정에 반드시 선제 공유</span>
-          <span class="action-toggle">접기</span>
-        </div>
-        <div class="action-summary">일회성이 아닌 반복 갈등·징후는 사안화 전 가정 안내</div>
-        <div class="action-detail">갈등이나 폭력 징후가 반복 인지될 경우 학교에서 지도한 사실과 관찰 내용을&nbsp;<div>가정에 반드시 공유하여, 사안이 커지기 전에 함께 예방·개입하겠습니다.</div></div>
-      </button>
-
-      <button type="button" class="action-card priority" aria-expanded="false">
-        <div class="action-head">
-          <span class="action-num"><i>3</i>객관적 조사·절차 준수 명확화</span>
-          <span class="action-toggle">상세</span>
-        </div>
-        <div class="action-summary">"임의 편들기" 오해 해소 → 공정한 절차 수행 인식 제고</div>
-        <div class="action-detail">학교가 임의로 한쪽 편을 드는 것이 아니라,&nbsp;<div>접수된 요청에 대해 객관적으로 사실을 파악·조사하고 절차를 밟고 있음을&nbsp;</div><div>투명하게 안내하겠습니다.</div></div>
-      </button>
-
-      <button type="button" class="action-card priority open" aria-expanded="true">
-        <div class="action-head">
-          <span class="action-num"><i>4</i>학교-가정 연계 책임 지도 협조 요청</span>
-          <span class="action-toggle">접기</span>
-        </div>
-        <div class="action-summary">학교 강제 범위의 한계 공유 + 가정 내 연속 지도 당부</div>
-        <div class="action-detail">학교 내 조치만으로는 해결이 어렵습니다.&nbsp;<div>학교에서 공유된 사안에 대해 자녀 말만 믿고 단정 짓기보다,&nbsp;</div><div>학부모도 책임감을 갖고 확인·지도하는 협력 문화를 만들겠습니다.</div></div>
-      </button>
+      <div class="mini-diag-card">
+        <h3>19번 · 생활규약 (평균 4.40)</h3>
+        <p data-editable>그린마일리지는 학부모 호평을 받았으나, 일부 학생의 규칙 미준수 체감을 줄일 벌점 기준 통일이 필요합니다.</p>
+      </div>
+      <div class="mini-diag-card hot">
+        <h3>22번 · 학교폭력 (평균 4.37 · 최우선)</h3>
+        <p data-editable>학기 초 절차 사전 안내와 반복 갈등 시 가정 선제 공유가 가장 시급합니다.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- SLIDE 5: ACTION PLAN 2 - STUDENT AUTONOMY -->
-<section class="slide" id="s5" aria-hidden="true" inert="">
-  <div class="slide-head" data-move="">
-    <div class="eyebrow">04 · ACTION PLAN 2 <span>18번 · 학생자치 활성화</span></div>
-    <h2>학생자치: <strong>"적극적 추진 + 보이는 공유 + 내실화"</strong></h2>
-  </div>
-
-  <div class="cols">
-    <div class="card flow-box" data-move="">
-      <h3>현황 및 진단</h3>
-      <div class="flow-step good">
-        <div class="flow-icon">▲</div>
-        <div>
-          <strong>전년 대비 학생회 소통 대폭 활성화</strong>
-          <p style="font-size:.9em;color:var(--muted);margin-top:4px">학생회 중심으로 교사·학교장과 의견을 조율하고 행사를 적극 추진 중</p>
+<!-- SLIDE 4: TOPIC 02 (1/2) QUALITATIVE VOICES - POSITIVE -->
+<section class="slide" id="s4" data-title="02 · 서술형 주요 의견 (1/2)" data-sub="긍정 평가 · 유지할 강점" data-note="서술형 평가에서 칭찬받은 강점 3가지입니다. 학교장 간담회를 통한 학생자치, 학부모가 기다리게 된다는 그린마일리지 상점제, 그리고 학생들의 경찰체험 활동이 긍정적으로 평가되었습니다.">
+  <div class="slide-inner">
+    <header class="topic-header">
+      <div class="topic-meta">
+        <div class="topic-tag-group">
+          <span class="topic-num good">02 · 서술형 주요 의견</span>
+          <span class="topic-sublabel">서술형 평가 주요 의견 (담당 문항 + 자유 서술식)</span>
+        </div>
+        <div class="step-pills" aria-label="주제 내 단계">
+          <button type="button" class="step-pill current" data-jump="3">1 / 2 · 긍정 평가 (3건)</button>
+          <button type="button" class="step-pill" data-jump="4">2 / 2 · 개선 요구 (6건)</button>
         </div>
       </div>
-      <div class="flow-step warn">
-        <div class="flow-icon">!</div>
-        <div>
-          <strong>일반 학생 체감 경로의 한계</strong>
-          <p style="font-size:.9em;color:var(--muted);margin-top:4px">학생회 소통 성과가 비학생회 학생에게 잘 전달되지 않아 <em>“모르겠다”</em>는 응답 발생</p>
-        </div>
-      </div>
-      <div class="flow-step warn">
-        <div class="flow-icon">?</div>
-        <div>
-          <strong>신규 자치활동 초기 정착 과제</strong>
-          <p style="font-size:.9em;color:var(--muted);margin-top:4px">올해 신설된 리더십 캠프 등에서 일부 학생의 목적 인식·만족도 보완 필요</p>
-        </div>
-      </div>
-    </div>
+      <h2 class="topic-title" data-editable>현장의 목소리: <strong>칭찬받은 점 · 유지할 강점</strong></h2>
+    </header>
 
-    <div class="flow-box" data-move="">
-      <div class="controls" style="justify-content:space-between">
-        <h3>이렇게 실행하겠습니다</h3>
-        <button type="button" class="modal-btn soft" data-expand-all="#s5">전체 펼치기</button>
-      </div>
-
-      <button type="button" class="action-card" aria-expanded="false">
-        <div class="action-head">
-          <span class="action-num"><i>1</i>학생 공약·건의 사항 실제 구현</span>
-          <span class="action-toggle">상세</span>
+    <div class="voices-3-grid">
+      <article class="voice-card good">
+        <div class="voice-top">
+          <span class="voice-who">교원 · 18번</span>
+          <span class="badge good">학생자치</span>
         </div>
-        <div class="action-summary">서술 평가에 언급된 '사복데이' 및 학교 시설 개선 추진 예정</div>
-        <div class="action-detail">학생회가 적극적으로 피력하고 학교와 조율한 사안들이&nbsp;<div>실제 학교생활 변화로 추진되면 계획을, 추진되지 않았다면 그 이유를 공유합니다.</div></div>
-      </button>
+        <p class="voice-quote" data-editable>"학교장 간담회를 통해 자신의 의견이 반영되는 과정을 학생들이 몸소 느끼는 민주주의형 교육이 참 좋았다."</p>
+      </article>
 
-      <button type="button" class="action-card open" aria-expanded="true">
-        <div class="action-head">
-          <span class="action-num"><i>2</i>전교생 대상 소통·홍보 경로 확대</span>
-          <span class="action-toggle">접기</span>
+      <article class="voice-card good">
+        <div class="voice-top">
+          <span class="voice-who">학부모 · 19번</span>
+          <span class="badge good">생활지도</span>
         </div>
-        <div class="action-summary">전자 게시판 · 학급 내 게시물로 간담회 결과·행사 상시 공유</div>
-        <div class="action-detail">학교장 간담회 결과, 공약 추진 현황, 예정 행사를 일반 학생도 일상에서 바로 볼 수 있게 공유하여 자치 체감도를 높이겠습니다.</div>
-      </button>
+        <p class="voice-quote" data-editable>"그린마일리지가 학생들에게 동기 부여가 되는 모습을 확인했다. 부모로서도 은근 기다리게 되는 상점 숫자다."</p>
+      </article>
 
-      <button type="button" class="action-card open" aria-expanded="true">
-        <div class="action-head">
-          <span class="action-num"><i>3</i>신규 자치활동 내실화 &amp; 학급 연계</span>
-          <span class="action-toggle">접기</span>
+      <article class="voice-card good">
+        <div class="voice-top">
+          <span class="voice-who">학생 · 22번</span>
+          <span class="badge good">학교폭력</span>
         </div>
-        <div class="action-summary">리더십 캠프 프로그램 내실 보완 + 학급회의 참여 확대</div>
-        <div class="action-detail">신규 활동의 취지와 체험 구성을 개선해 <em>“왜 하는지 모르겠다”</em>는 반응을 해소하고, 일반 학생이 학급회의를 통해 자치에 참여하도록 유도하겠습니다.</div>
-      </button>
+        <p class="voice-quote" data-editable>"경찰체험을 한번 즐겼다 / 재밌었다."</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- SLIDE 6: ACTION PLAN 3 - COMMUNITY GUIDANCE -->
-<section class="slide" id="s6" aria-hidden="true" inert="">
-  <div class="slide-head" data-move="">
-    <div class="eyebrow">05 · ACTION PLAN 3 <span>19번 · 공동체형 인성교육 및 생활지도</span></div>
-    <h2>생활지도: <strong>"그린마일리지 강점 유지 + 벌점 적용의 일관성"</strong></h2>
-  </div>
+<!-- SLIDE 5: TOPIC 02 (2/2) QUALITATIVE VOICES - IMPROVEMENTS -->
+<section class="slide" id="s5" data-title="02 · 서술형 주요 의견 (2/2)" data-sub="개선 요구 · 해결할 과제" data-note="반면 개선이 필요한 현장의 목소리 6건입니다. 학교폭력 대응의 소통 부족, 비학생회 학생의 자치 체감 부족, 생활규칙 준수 불공정감, 그리고 체육복 사이즈와 안전·급식 질서 의견이 제기되었습니다.">
+  <div class="slide-inner">
+    <header class="topic-header">
+      <div class="topic-meta">
+        <div class="topic-tag-group">
+          <span class="topic-num hot">02 · 서술형 주요 의견</span>
+          <span class="topic-sublabel">서술형 평가 주요 의견 (담당 문항 + 자유 서술식)</span>
+        </div>
+        <div class="step-pills" aria-label="주제 내 단계">
+          <button type="button" class="step-pill" data-jump="3">1 / 2 · 긍정 평가 (3건)</button>
+          <button type="button" class="step-pill current hot" data-jump="4">2 / 2 · 개선 요구 (6건)</button>
+        </div>
+      </div>
+      <h2 class="topic-title" data-editable>현장의 목소리: <strong class="hot">개선이 필요한 점 · 해결할 과제</strong></h2>
+    </header>
 
-  <div class="cols">
-    <div class="card flow-box" data-move="">
-      <h3>현황 및 진단</h3>
-      <div class="flow-step good">
-        <div class="flow-icon">▲</div>
-        <div>
-          <strong>그린마일리지(상·벌점제) 긍정 평가</strong>
-          <p style="font-size:.9em;color:var(--muted);margin-top:4px">학생의 선행과 문제행동을 학부모가 즉각 확인하고 가정 지도에 참고할 수 있어 호평</p>
-        </div>
-      </div>
-      <div class="flow-step warn">
-        <div class="flow-icon">!</div>
-        <div>
-          <strong>시선 밖 위반 목격에 따른 불공정감</strong>
-          <p style="font-size:.9em;color:var(--muted);margin-top:4px">규칙을 어기는 또래가 넘어가는 모습을 보며 <em>“나는 벌점 받고 지키려 하는데…”</em> 하는 준수 의욕 저하 발생</p>
-        </div>
-      </div>
-      <div class="flow-step warn">
-        <div class="flow-icon">?</div>
-        <div>
-          <strong>일상 속 생활질서 및 안내 정비 수요</strong>
-          <p style="font-size:.9em;color:var(--muted);margin-top:4px">급식 줄서기(소외 방지 요청) 및 잦은 가정통신문 피로도에 대한 보완 의견 제기</p>
-        </div>
-      </div>
+    <div class="filter-bar" id="voice-filters">
+      <button type="button" data-vcat="all" aria-pressed="true">전체 보기 (6건)</button>
+      <button type="button" data-vcat="violence" aria-pressed="false">학교폭력 (22번)</button>
+      <button type="button" data-vcat="autonomy" aria-pressed="false">학생자치 (18번)</button>
+      <button type="button" data-vcat="guidance" aria-pressed="false">생활지도 (19번)</button>
+      <button type="button" data-vcat="env" aria-pressed="false">생활·안전 환경</button>
     </div>
 
-    <div class="flow-box" data-move="">
-      <div class="controls" style="justify-content:space-between">
-        <h3>이렇게 실행하겠습니다</h3>
-        <button type="button" class="modal-btn soft" data-expand-all="#s6">전체 펼치기</button>
-      </div>
-
-      <button type="button" class="action-card priority open" aria-expanded="true">
-        <div class="action-head">
-          <span class="action-num"><i>1</i>규칙 및 벌점 부여 기준의 일관성 확보 <span class="badge hot">전 교원 협조</span></span>
-          <span class="action-toggle">접기</span>
+    <div class="voices-2-grid" id="hot-voices-grid">
+      <article class="voice-card hot compact" data-vcat="violence">
+        <div class="voice-top">
+          <span class="voice-who">학생 · 22번</span>
+          <span class="badge hot">학교폭력</span>
         </div>
-        <div class="action-summary">모든 공간·상황에서 통일된 기준으로 규칙 적용 및 벌점 부여</div>
-        <div class="action-detail">규칙을 지키는 학생이 불공정함을 느끼지 않도록, 교내 규칙과 특히 <strong>벌점 부여 기준이 통일적으로 적용</strong>될 수 있도록 선생님들의 적극적인 협조를 요청드립니다.</div>
-      </button>
+        <p class="voice-quote" data-editable>"전혀 대응도 똑바로 안 하고 가해자만 편한 학교 생활이었다."</p>
+      </article>
 
-      <button type="button" class="action-card" aria-expanded="false">
-        <div class="action-head">
-          <span class="action-num"><i>2</i>그린마일리지 가정 연계 지도 지속</span>
-          <span class="action-toggle">상세</span>
+      <article class="voice-card hot compact" data-vcat="violence">
+        <div class="voice-top">
+          <span class="voice-who">학부모 · 자유 서술</span>
+          <span class="badge hot">학교폭력</span>
         </div>
-        <div class="action-summary">선행·문제행동 즉각 공유로 가정 내 생활지도 연계 유지</div>
-        <div class="action-detail">학부모 만족도가 높은 그린마일리지의 장점을 지속 운영하여, 학교와 가정이 학생의 생활 태도를 함께 격려하고 살피는 도구로 활용하겠습니다.</div>
-      </button>
+        <p class="voice-quote" data-editable>"문제 발생 시 1차로 양측 부모에게 통보해 달라. 사전 안내 없이 일방적으로 심의위에 회부되는 느낌이다."</p>
+      </article>
 
-      <button type="button" class="action-card open" aria-expanded="true">
-        <div class="action-head">
-          <span class="action-num"><i>3</i>생활 속 배려 질서 및 가정통신문 정비</span>
-          <span class="action-toggle">접기</span>
+      <article class="voice-card hot compact" data-vcat="autonomy">
+        <div class="voice-top">
+          <span class="voice-who">학생 · 학부모 · 18번</span>
+          <span class="badge hot">학생자치</span>
         </div>
-        <div class="action-summary">급식 줄서기 소외 방지 검토 + 중복 가정통신문 통합 안내</div>
-        <div class="action-detail">급식 줄서기 등은 학년부·담임교사와 협의하고,&nbsp;<div>반복되는 생활안전 가정통신문은 핵심 위주로 통합 안내하겠습니다.</div></div>
-      </button>
+        <p class="voice-quote" data-editable>"학생회 아니라서 모르겠다 / 기억에 안 남고 왜 하는지 모르겠다 / 일반 학생의 학급회의가 활성화되면 좋겠다."</p>
+      </article>
+
+      <article class="voice-card hot compact" data-vcat="guidance">
+        <div class="voice-top">
+          <span class="voice-who">학생 · 19번</span>
+          <span class="badge hot">생활지도</span>
+        </div>
+        <p class="voice-quote" data-editable>"규칙을 해도 안 지켜진다, 하나도 안 지킨다 / 가정통신문이 너무 많다."</p>
+      </article>
+
+      <article class="voice-card hot compact" data-vcat="env">
+        <div class="voice-top">
+          <span class="voice-who">학부모 · 자유 서술</span>
+          <span class="badge hot">복장·체육복</span>
+        </div>
+        <p class="voice-quote" data-editable>"체육복·후드자켓 사이즈가 없어 학기 중 구매 불가. 날이 추운데 바지가 작아 반바지를 입는다."</p>
+      </article>
+
+      <article class="voice-card hot compact" data-vcat="env">
+        <div class="voice-top">
+          <span class="voice-who">학생 · 학부모 · 자유</span>
+          <span class="badge hot">안전·질서</span>
+        </div>
+        <p class="voice-quote" data-editable>"신발장 혼잡(안전 우려) · 실내화 구비 요청 · 자전거 안전교육 희망 · 급식 줄 번호순으로 해주세요, 밥 먹을 친구 없어요."</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- SLIDE 7: ACTION PLAN 4 - LIVING & SAFETY ENVIRONMENT -->
-<section class="slide" id="s7" aria-hidden="true" inert="">
-  <div class="slide-head" data-move="">
-    <div class="eyebrow">06 · ACTION PLAN 4 <span>학생 생활 · 안전 환경 개선 (유관 부서 협업)</span></div>
-    <h2>생활·안전 환경: <strong>"체육복 핏 개선 · 실생활 안전교육 검토"</strong></h2>
-  </div>
-
-  <div class="diag-banner" data-move="">
-    <div class="diag-text">자유 서술식에서 제기된 <strong>체육복 추가 구매 불편, 자전거 안전교육</strong> 수요에 대한 부서 개선·검토 방향입니다.</div>
-    <button type="button" class="modal-btn soft" data-expand-all="#s7">전체 접기</button>
-  </div>
-
-  <div class="cols-even" data-move="">
-    <button type="button" class="action-card open" aria-expanded="true">
-      <div class="action-head">
-        <span class="action-num"><i>1</i>체육복 바지 핏 개선</span>
-        <span class="action-toggle">접기</span>
+<!-- SLIDE 6: TOPIC 03 (1/2) SCHOOL VIOLENCE - DIAGNOSIS -->
+<section class="slide" id="s6" data-title="03 · 학교폭력 대응 (1/2)" data-sub="현황 및 진단" data-note="최우선 과제인 22번 학교폭력 영역의 현황 진단입니다. 전교 공동 최하위인 4.37점으로 감정 소모가 가장 크고, 절차 이해 부족과 초기 소통 공백이 양측 불신으로 이어지고 있으며, 학교 단독 조치에는 구조적 한계가 있습니다.">
+  <div class="slide-inner">
+    <header class="topic-header">
+      <div class="topic-meta">
+        <div class="topic-tag-group">
+          <span class="topic-num hot">03 · 최우선 과제</span>
+          <span class="topic-sublabel">22번 · 학교폭력 예방 및 대응</span>
+        </div>
+        <div class="step-pills" aria-label="주제 내 단계">
+          <button type="button" class="step-pill current hot" data-jump="5">1 / 2 · 현황 및 진단</button>
+          <button type="button" class="step-pill" data-jump="6">2 / 2 · 실행 방안</button>
+        </div>
       </div>
-      <div class="action-summary">교체 수요 높은 체육복 바지를 '더 여유 있게' 제작</div>
-      <div class="action-detail">교복 업체 계약 시 충분한 수량 확보를 요청했으나, 비표준 사이즈의 제작·수요 시차로 일시적 품절 한계가 있습니다. 상의보다 교체 수요가 많은 <strong>체육복 바지를 기존보다 널널한 핏으로 제작</strong>해 작아서 못 입는 불편을 줄이겠습니다.</div>
-    </button>
+      <h2 class="topic-title" data-editable>학교폭력: <strong class="hot">"사전 안내 · 선제 공유 · 가정 협력"</strong>으로 신뢰 회복</h2>
+    </header>
 
-    <button type="button" class="action-card open" aria-expanded="true">
-      <div class="action-head">
-        <span class="action-num"><i>2</i>실생활 밀착형 안전교육</span>
-        <span class="action-toggle">접기</span>
-      </div>
-      <div class="action-summary">자전거 안전교육 등 수요 반영 검토</div>
-      <div class="action-detail">학부모 서술 의견으로 제기된 <strong>'자전거 배우기 및 안전하게 타기'</strong> 교육 등은 여건이 뒷받침될 때 가능할 것 같아, 교과 협조 검토가 필요합니다.</div>
-    </button>
+    <div class="diag-3-grid">
+      <article class="diag-card warn">
+        <div class="diag-icon">!</div>
+        <h3 data-editable>가장 첨예하고 감정 소모가 큰 민원 영역</h3>
+        <p data-editable>22번 평점 <strong>4.37(전교 공동 최하위)</strong>. 학생·학부모 모두가 가장 민감하게 반응하는 핵심 현안입니다.</p>
+      </article>
+
+      <article class="diag-card warn">
+        <div class="diag-icon">!</div>
+        <h3 data-editable>절차 이해 부족과 초기 소통 공백</h3>
+        <p data-editable>학생은 <em>“가해자만 편하다”</em>, 학부모는 <em>“사전 통보 없는 일방적 회부”</em>로 인식하여 양측 불신이 발생합니다.</p>
+      </article>
+
+      <article class="diag-card info">
+        <div class="diag-icon">i</div>
+        <h3 data-editable>학교 단독 조치의 구조적 한계</h3>
+        <p data-editable>학교의 지도·강제 범위가 제한적이므로, 가정의 책임 있는 확인과 연속적 지도가 필수적입니다.</p>
+      </article>
+    </div>
   </div>
 </section>
 
-<!-- SLIDE 8: SUMMARY ROADMAP -->
-<section class="slide" id="s8" aria-hidden="true" inert="">
-  <div class="slide-head" data-move="">
-    <div class="eyebrow">07 · EXECUTION ROADMAP <span>차년도 생활안전부 실행 요약 및 협조 요청</span></div>
-    <h2>한눈에 보는 <strong>"어떻게 뭘 하겠다"</strong> 실행 로드맵</h2>
-  </div>
+<!-- SLIDE 7: TOPIC 03 (2/2) SCHOOL VIOLENCE - ACTION PLAN -->
+<section class="slide" id="s7" data-title="03 · 학교폭력 대응 (2/2)" data-sub="실행 방안 4가지" data-note="이에 네 가지를 실행하겠습니다. 학기 초 절차 요약서 사전 배포, 반복 갈등 시 가정 선제 공유, 객관적 조사·절차 준수 명확화, 그리고 학교-가정 연계 책임 지도입니다. 아래 버튼으로 실제 가정 공유 소통 예시를 확인하실 수 있습니다.">
+  <div class="slide-inner">
+    <header class="topic-header">
+      <div class="topic-meta">
+        <div class="topic-tag-group">
+          <span class="topic-num hot">03 · 최우선 과제</span>
+          <span class="topic-sublabel">22번 · 학교폭력 예방 및 대응 · 이렇게 실행하겠습니다</span>
+        </div>
+        <div class="step-pills" aria-label="주제 내 단계">
+          <button type="button" class="step-pill" data-jump="5">1 / 2 · 현황 및 진단</button>
+          <button type="button" class="step-pill current hot" data-jump="6">2 / 2 · 실행 방안</button>
+        </div>
+      </div>
+      <h2 class="topic-title" data-editable>학교폭력: <strong class="hot">"사전 안내 · 선제 공유 · 가정 협력"</strong>으로 신뢰 회복</h2>
+    </header>
 
-  <div class="controls" id="road-filters" data-move="">
-    <button type="button" data-phase="all" aria-pressed="false">전체 보기</button>
-    <button type="button" data-phase="early" aria-pressed="false">학기 초 선제 조치</button>
-    <button type="button" data-phase="ongoing" aria-pressed="false">학기 중 상시 운영</button>
-    <button type="button" data-phase="coop" aria-pressed="true">교원 · 유관부서 협조</button>
-  </div>
+    <div class="action-2x2">
+      <article class="plan-card priority">
+        <div class="plan-head">
+          <span class="plan-num">1</span>
+          <h3 class="plan-title" data-editable>학기 초 '절차 요약서' 사전 배포</h3>
+        </div>
+        <div class="plan-summary" data-editable>예방교육과 별개로 학교폭력 범위·진행 절차 안내문 공유</div>
+        <p class="plan-detail" data-editable>학기 초에 학교폭력의 법적 범위와 사안 처리 절차를 알기 쉽게 정리해 사전 배포함으로써, 절차적 오해에서 비롯되는 민원을 선제적으로 줄이겠습니다.</p>
+      </article>
 
-  <div class="roadmap-list" data-move="">
-    <div class="road-card dim" data-phase="early">
-      <span class="badge hot">학기 초 · 선제 조치</span>
-      <h3>오해 예방 · 기반 정비</h3>
-      <ul>
-        <li><strong>학교폭력 절차 요약서</strong> 학기 초 배포·공유</li>
-        <li><strong>체육복 바지 핏 여유 있게</strong> 제작 예정</li>
-        <li><strong>신규 자치활동(리더십 캠프 등)</strong> 운영 계획 내실화</li>
-      </ul>
+      <article class="plan-card priority">
+        <div class="plan-head">
+          <span class="plan-num">2</span>
+          <h3 class="plan-title" data-editable>반복 갈등 시 가정에 반드시 선제 공유</h3>
+        </div>
+        <div class="plan-summary" data-editable>일회성이 아닌 반복 갈등·징후는 사안화 전 가정 안내</div>
+        <p class="plan-detail" data-editable>갈등이나 폭력 징후가 반복 인지될 경우 학교에서 지도한 사실과 관찰 내용을 가정에 반드시 공유하여, 사안이 커지기 전에 함께 예방·개입하겠습니다.</p>
+      </article>
+
+      <article class="plan-card priority">
+        <div class="plan-head">
+          <span class="plan-num">3</span>
+          <h3 class="plan-title" data-editable>객관적 조사·절차 준수 명확화</h3>
+        </div>
+        <div class="plan-summary" data-editable>"임의 편들기" 오해 해소 → 공정한 절차 수행 인식 제고</div>
+        <p class="plan-detail" data-editable>학교가 임의로 한쪽 편을 드는 것이 아니라, 접수된 요청에 대해 객관적으로 사실을 파악·조사하고 절차를 밟고 있음을 투명하게 안내하겠습니다.</p>
+      </article>
+
+      <article class="plan-card priority">
+        <div class="plan-head">
+          <span class="plan-num">4</span>
+          <h3 class="plan-title" data-editable>학교-가정 연계 책임 지도 협조 요청</h3>
+        </div>
+        <div class="plan-summary" data-editable>학교 강제 범위의 한계 공유 + 가정 내 연속 지도 당부</div>
+        <p class="plan-detail" data-editable>학교 내 조치만으로는 해결이 어렵습니다. 학교에서 공유된 사안에 대해 자녀 말만 믿고 단정 짓기보다, 학부모도 책임감을 갖고 확인·지도하는 협력 문화를 만들겠습니다.</p>
+      </article>
     </div>
 
-    <div class="road-card dim" data-phase="ongoing">
-      <span class="badge">학기 중 · 상시 실행</span>
-      <h3>투명 소통 · 체감 확대</h3>
-      <ul>
-        <li><strong>반복 갈등 시 가정 선제 공유</strong> 및 객관적 절차 준수</li>
-        <li><strong>사복데이·시설 개선</strong> 등 추진 예정</li>
-        <li><strong>전자 게시판·학급 게시물</strong>로 간담회·행사 상시 홍보</li>
-        <li><strong>그린마일리지</strong> 가정 연계 지도 지속</li>
-      </ul>
+    <div class="script-bar">
+      <span>반복 갈등 인지 시, 가정에 어떻게 투명하게 안내할까요?</span>
+      <button type="button" class="cta-btn" data-modal="modal-violence-script">가정 공유 소통 예시 보기</button>
     </div>
-
-    <div class="road-card" data-phase="coop">
-      <span class="badge good">교원 · 부서 · 가정 협조</span>
-      <h3>함께 만드는 안전한 학교</h3>
-      <ul>
-        <li><strong>전 교원:</strong>&nbsp;<div>교내 규칙 및 <strong>벌점 부여 기준의 일관된 적용</strong></div></li>
-        <li><strong>학부모:</strong>&nbsp;<div>공유 사안에 대한 <strong>책임 있는 사실 확인·가정 지도</strong></div></li>
-        <li><strong>유관 부서:</strong>&nbsp;<div>교통 안전 교육 연계 등</div></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="closing-bar" data-move="">
-    <p><strong>핵심 과제 선택과 집중 + 교원·유관 부서·가정의 협업</strong>으로 부서 업무를 더 잘 꾸려야 하겠습니다.</p>
-    <button type="button" data-modal="modal-reflection"><br></button>
   </div>
 </section>
 
-<!-- SLIDE 9: ENDING -->
-<section class="slide ending" id="s9" aria-hidden="true" inert="">
-  <h1 data-move="">감사합니다.</h1>
+<!-- SLIDE 8: TOPIC 04 (1/2) STUDENT AUTONOMY - DIAGNOSIS -->
+<section class="slide" id="s8" data-title="04 · 학생자치 활성화 (1/2)" data-sub="현황 및 진단" data-note="다음은 18번 학생자치 영역의 현황 진단입니다. 학생회 중심의 소통은 전년 대비 크게 활성화되었으나, 비학생회 일반 학생에게 체감되는 경로가 부족하고 신설 리더십 캠프의 내실 보완이 필요합니다.">
+  <div class="slide-inner">
+    <header class="topic-header">
+      <div class="topic-meta">
+        <div class="topic-tag-group">
+          <span class="topic-num">04 · 실행 과제 2</span>
+          <span class="topic-sublabel">18번 · 학생자치 활성화</span>
+        </div>
+        <div class="step-pills" aria-label="주제 내 단계">
+          <button type="button" class="step-pill current" data-jump="7">1 / 2 · 현황 및 진단</button>
+          <button type="button" class="step-pill" data-jump="8">2 / 2 · 실행 방안</button>
+        </div>
+      </div>
+      <h2 class="topic-title" data-editable>학생자치: <strong>"적극적 추진 + 보이는 공유 + 내실화"</strong></h2>
+    </header>
+
+    <div class="diag-3-grid">
+      <article class="diag-card good">
+        <div class="diag-icon">▲</div>
+        <h3 data-editable>전년 대비 학생회 소통 대폭 활성화</h3>
+        <p data-editable>학생회 중심으로 교사·학교장과 의견을 조율하고 행사를 적극 추진하고 있습니다.</p>
+      </article>
+
+      <article class="diag-card warn">
+        <div class="diag-icon">!</div>
+        <h3 data-editable>일반 학생 체감 경로의 한계</h3>
+        <p data-editable>학생회 소통 성과가 비학생회 학생에게 잘 전달되지 않아 <em>“모르겠다”</em>는 응답이 발생했습니다.</p>
+      </article>
+
+      <article class="diag-card info">
+        <div class="diag-icon">?</div>
+        <h3 data-editable>신규 자치활동 초기 정착 과제</h3>
+        <p data-editable>올해 신설된 리더십 캠프 등에서 일부 학생의 목적 인식과 만족도 보완이 필요합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 9: TOPIC 04 (2/2) STUDENT AUTONOMY - ACTION PLAN -->
+<section class="slide" id="s9" data-title="04 · 학생자치 활성화 (2/2)" data-sub="실행 방안 3가지" data-note="학생자치 실행 방안 세 가지입니다. 사복데이·시설 개선 등 공약을 실제 구현하고 추진 여부를 투명하게 공유하며, 전자 게시판과 학급 게시물로 상시 홍보하고, 리더십 캠프 내실화와 학급회의 연계를 확대하겠습니다.">
+  <div class="slide-inner">
+    <header class="topic-header">
+      <div class="topic-meta">
+        <div class="topic-tag-group">
+          <span class="topic-num">04 · 실행 과제 2</span>
+          <span class="topic-sublabel">18번 · 학생자치 활성화 · 이렇게 실행하겠습니다</span>
+        </div>
+        <div class="step-pills" aria-label="주제 내 단계">
+          <button type="button" class="step-pill" data-jump="7">1 / 2 · 현황 및 진단</button>
+          <button type="button" class="step-pill current" data-jump="8">2 / 2 · 실행 방안</button>
+        </div>
+      </div>
+      <h2 class="topic-title" data-editable>학생자치: <strong>"적극적 추진 + 보이는 공유 + 내실화"</strong></h2>
+    </header>
+
+    <div class="action-3-grid">
+      <article class="plan-card">
+        <div class="plan-head">
+          <span class="plan-num">1</span>
+          <h3 class="plan-title" data-editable>학생 공약·건의 사항 실제 구현</h3>
+        </div>
+        <div class="plan-summary" data-editable>서술 평가에 언급된 '사복데이' 및 학교 시설 개선 추진 예정</div>
+        <p class="plan-detail" data-editable>학생회가 적극적으로 피력하고 학교와 조율한 사안들이 실제 학교생활 변화로 추진되면 계획을, 추진되지 않았다면 그 이유를 공유합니다.</p>
+      </article>
+
+      <article class="plan-card">
+        <div class="plan-head">
+          <span class="plan-num">2</span>
+          <h3 class="plan-title" data-editable>전교생 대상 소통·홍보 경로 확대</h3>
+        </div>
+        <div class="plan-summary" data-editable>전자 게시판 · 학급 내 게시물로 간담회 결과·행사 상시 공유</div>
+        <p class="plan-detail" data-editable>학교장 간담회 결과, 공약 추진 현황, 예정 행사를 일반 학생도 일상에서 바로 볼 수 있게 공유하여 자치 체감도를 높이겠습니다.</p>
+      </article>
+
+      <article class="plan-card">
+        <div class="plan-head">
+          <span class="plan-num">3</span>
+          <h3 class="plan-title" data-editable>신규 자치활동 내실화 &amp; 학급 연계</h3>
+        </div>
+        <div class="plan-summary" data-editable>리더십 캠프 프로그램 내실 보완 + 학급회의 참여 확대</div>
+        <p class="plan-detail" data-editable>신규 활동의 취지와 체험 구성을 개선해 <em>“왜 하는지 모르겠다”</em>는 반응을 해소하고, 일반 학생이 학급회의를 통해 자치에 참여하도록 유도하겠습니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: TOPIC 05 (1/2) COMMUNITY GUIDANCE - DIAGNOSIS -->
+<section class="slide" id="s10" data-title="05 · 공동체 생활지도 (1/2)" data-sub="현황 및 진단" data-note="19번 공동체형 인성교육 및 생활지도 현황입니다. 그린마일리지는 학부모 호평을 받았으나, 시선 밖 규칙 위반이 넘어가는 모습을 보며 학생들이 불공정감을 느끼고 있으며, 급식 질서와 가정통신문 피로도 의견도 제기되었습니다.">
+  <div class="slide-inner">
+    <header class="topic-header">
+      <div class="topic-meta">
+        <div class="topic-tag-group">
+          <span class="topic-num">05 · 실행 과제 3</span>
+          <span class="topic-sublabel">19번 · 공동체형 인성교육 및 생활지도</span>
+        </div>
+        <div class="step-pills" aria-label="주제 내 단계">
+          <button type="button" class="step-pill current" data-jump="9">1 / 2 · 현황 및 진단</button>
+          <button type="button" class="step-pill" data-jump="10">2 / 2 · 실행 방안</button>
+        </div>
+      </div>
+      <h2 class="topic-title" data-editable>생활지도: <strong>"그린마일리지 강점 유지 + 벌점 적용의 일관성"</strong></h2>
+    </header>
+
+    <div class="diag-3-grid">
+      <article class="diag-card good">
+        <div class="diag-icon">▲</div>
+        <h3 data-editable>그린마일리지(상·벌점제) 긍정 평가</h3>
+        <p data-editable>학생의 선행과 문제행동을 학부모가 즉각 확인하고 가정 지도에 참고할 수 있어 호평을 받았습니다.</p>
+      </article>
+
+      <article class="diag-card warn">
+        <div class="diag-icon">!</div>
+        <h3 data-editable>시선 밖 위반 목격에 따른 불공정감</h3>
+        <p data-editable>규칙을 어기는 또래가 넘어가는 모습을 보며 <em>“나는 벌점 받고 지키려 하는데…”</em> 하는 준수 의욕 저하가 발생합니다.</p>
+      </article>
+
+      <article class="diag-card info">
+        <div class="diag-icon">?</div>
+        <h3 data-editable>일상 속 생활질서 및 안내 정비 수요</h3>
+        <p data-editable>급식 줄서기(소외 방지 요청) 및 잦은 가정통신문 피로도에 대한 보완 의견이 제기되었습니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 11: TOPIC 05 (2/2) COMMUNITY GUIDANCE - ACTION PLAN -->
+<section class="slide" id="s11" data-title="05 · 공동체 생활지도 (2/2)" data-sub="실행 방안 3가지" data-note="생활지도 실행 방안입니다. 가장 중요한 것은 전 교원의 협조를 바탕으로 한 규칙 및 벌점 부여 기준의 일관성 확보입니다. 아울러 그린마일리지 가정 연계를 지속하고, 급식 줄서기 협의 및 중복 가정통신문 통합 안내를 추진하겠습니다.">
+  <div class="slide-inner">
+    <header class="topic-header">
+      <div class="topic-meta">
+        <div class="topic-tag-group">
+          <span class="topic-num">05 · 실행 과제 3</span>
+          <span class="topic-sublabel">19번 · 공동체형 인성교육 및 생활지도 · 이렇게 실행하겠습니다</span>
+        </div>
+        <div class="step-pills" aria-label="주제 내 단계">
+          <button type="button" class="step-pill" data-jump="9">1 / 2 · 현황 및 진단</button>
+          <button type="button" class="step-pill current" data-jump="10">2 / 2 · 실행 방안</button>
+        </div>
+      </div>
+      <h2 class="topic-title" data-editable>생활지도: <strong>"그린마일리지 강점 유지 + 벌점 적용의 일관성"</strong></h2>
+    </header>
+
+    <div class="action-3-grid">
+      <article class="plan-card priority">
+        <div class="plan-head">
+          <span class="plan-num">1</span>
+          <h3 class="plan-title" data-editable>규칙 및 벌점 부여 기준의 일관성 확보 <span class="badge hot">전 교원 협조</span></h3>
+        </div>
+        <div class="plan-summary" data-editable>모든 공간·상황에서 통일된 기준으로 규칙 적용 및 벌점 부여</div>
+        <p class="plan-detail" data-editable>규칙을 지키는 학생이 불공정함을 느끼지 않도록, 교내 규칙과 특히 <strong>벌점 부여 기준이 통일적으로 적용</strong>될 수 있도록 선생님들의 적극적인 협조를 요청드립니다.</p>
+      </article>
+
+      <article class="plan-card">
+        <div class="plan-head">
+          <span class="plan-num">2</span>
+          <h3 class="plan-title" data-editable>그린마일리지 가정 연계 지도 지속</h3>
+        </div>
+        <div class="plan-summary" data-editable>선행·문제행동 즉각 공유로 가정 내 생활지도 연계 유지</div>
+        <p class="plan-detail" data-editable>학부모 만족도가 높은 그린마일리지의 장점을 지속 운영하여, 학교와 가정이 학생의 생활 태도를 함께 격려하고 살피는 도구로 활용하겠습니다.</p>
+      </article>
+
+      <article class="plan-card">
+        <div class="plan-head">
+          <span class="plan-num">3</span>
+          <h3 class="plan-title" data-editable>생활 속 배려 질서 및 가정통신문 정비</h3>
+        </div>
+        <div class="plan-summary" data-editable>급식 줄서기 소외 방지 검토 + 중복 가정통신문 통합 안내</div>
+        <p class="plan-detail" data-editable>급식 줄서기 등은 학년부·담임교사와 협의하고, 반복되는 생활안전 가정통신문은 핵심 위주로 통합 안내하겠습니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 12: TOPIC 06 LIVING & SAFETY ENVIRONMENT -->
+<section class="slide" id="s12" data-title="06 · 생활·안전 환경 개선" data-sub="체육복 핏 개선 · 실생활 안전교육 검토" data-note="자유 서술식에서 제기된 생활·안전 환경 개선 방향입니다. 교체 수요가 높은 체육복 바지를 기존보다 여유 있는 핏으로 제작하여 불편을 줄이고, 자전거 안전교육은 교과 협조를 통해 여건을 검토하겠습니다.">
+  <div class="slide-inner">
+    <header class="topic-header">
+      <div class="topic-meta">
+        <div class="topic-tag-group">
+          <span class="topic-num">06 · 실행 과제 4</span>
+          <span class="topic-sublabel">학생 생활 · 안전 환경 개선 (유관 부서 협업)</span>
+        </div>
+      </div>
+      <h2 class="topic-title" data-editable>생활·안전 환경: <strong>"체육복 핏 개선 · 실생활 안전교육 검토"</strong></h2>
+    </header>
+
+    <div class="info-banner" data-editable>
+      자유 서술식에서 제기된 <strong>체육복 추가 구매 불편, 자전거 안전교육</strong> 수요에 대한 부서 개선·검토 방향입니다.
+    </div>
+
+    <div class="action-2-grid">
+      <article class="plan-card">
+        <div class="plan-head">
+          <span class="plan-num">1</span>
+          <h3 class="plan-title" data-editable>체육복 바지 핏 개선</h3>
+        </div>
+        <div class="plan-summary" data-editable>교체 수요 높은 체육복 바지를 '더 여유 있게' 제작</div>
+        <p class="plan-detail" data-editable>교복 업체 계약 시 충분한 수량 확보를 요청했으나, 비표준 사이즈의 제작·수요 시차로 일시적 품절 한계가 있습니다. 상의보다 교체 수요가 많은 <strong>체육복 바지를 기존보다 널널한 핏으로 제작</strong>해 작아서 못 입는 불편을 줄이겠습니다.</p>
+      </article>
+
+      <article class="plan-card">
+        <div class="plan-head">
+          <span class="plan-num">2</span>
+          <h3 class="plan-title" data-editable>실생활 밀착형 안전교육</h3>
+        </div>
+        <div class="plan-summary" data-editable>자전거 안전교육 등 수요 반영 검토</div>
+        <p class="plan-detail" data-editable>학부모 서술 의견으로 제기된 <strong>'자전거 배우기 및 안전하게 타기'</strong> 교육 등은 여건이 뒷받침될 때 가능할 것 같아, 교과 협조 검토가 필요합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 13: TOPIC 07 (1/2) EXECUTION ROADMAP -->
+<section class="slide" id="s13" data-title="07 · 실행 로드맵 (1/2)" data-sub="시기별·주체별 실행 요약" data-note="차년도 실행 계획을 시기별·주체별로 한눈에 정리했습니다. 학기 초 선제 조치로 오해를 예방하고, 학기 중 상시 실행으로 소통과 체감을 넓히며, 전 교원·학부모·유관 부서의 협조를 바탕으로 안전한 학교를 만들겠습니다.">
+  <div class="slide-inner">
+    <header class="topic-header">
+      <div class="topic-meta">
+        <div class="topic-tag-group">
+          <span class="topic-num">07 · 실행 로드맵</span>
+          <span class="topic-sublabel">차년도 생활안전부 실행 요약 및 협조 요청</span>
+        </div>
+        <div class="step-pills" aria-label="주제 내 단계">
+          <button type="button" class="step-pill current" data-jump="12">1 / 2 · 실행 로드맵</button>
+          <button type="button" class="step-pill" data-jump="13">2 / 2 · 성찰 및 다짐</button>
+        </div>
+      </div>
+      <h2 class="topic-title" data-editable>한눈에 보는 <strong>"어떻게 뭘 하겠다"</strong> 실행 로드맵</h2>
+    </header>
+
+    <div class="filter-bar" id="road-filters">
+      <button type="button" data-phase="all" aria-pressed="true">전체 보기</button>
+      <button type="button" data-phase="early" aria-pressed="false">학기 초 선제 조치</button>
+      <button type="button" data-phase="ongoing" aria-pressed="false">학기 중 상시 운영</button>
+      <button type="button" data-phase="coop" aria-pressed="false">교원 · 부서 · 가정 협조</button>
+    </div>
+
+    <div class="road-3-grid">
+      <article class="road-card" data-phase="early">
+        <span class="badge hot">학기 초 · 선제 조치</span>
+        <h3 data-editable>오해 예방 · 기반 정비</h3>
+        <ul>
+          <li data-editable><strong>학교폭력 절차 요약서</strong> 학기 초 배포·공유</li>
+          <li data-editable><strong>체육복 바지 핏 여유 있게</strong> 제작 예정</li>
+          <li data-editable><strong>신규 자치활동(리더십 캠프 등)</strong> 운영 계획 내실화</li>
+        </ul>
+      </article>
+
+      <article class="road-card" data-phase="ongoing">
+        <span class="badge">학기 중 · 상시 실행</span>
+        <h3 data-editable>투명 소통 · 체감 확대</h3>
+        <ul>
+          <li data-editable><strong>반복 갈등 시 가정 선제 공유</strong> 및 객관적 절차 준수</li>
+          <li data-editable><strong>사복데이·시설 개선</strong> 등 추진 예정</li>
+          <li data-editable><strong>전자 게시판·학급 게시물</strong>로 간담회·행사 상시 홍보</li>
+          <li data-editable><strong>그린마일리지</strong> 가정 연계 지도 지속</li>
+        </ul>
+      </article>
+
+      <article class="road-card" data-phase="coop">
+        <span class="badge good">교원 · 부서 · 가정 협조</span>
+        <h3 data-editable>함께 만드는 안전한 학교</h3>
+        <ul>
+          <li data-editable><strong>전 교원:</strong> 교내 규칙 및 <strong>벌점 부여 기준의 일관된 적용</strong></li>
+          <li data-editable><strong>학부모:</strong> 공유 사안에 대한 <strong>책임 있는 사실 확인·가정 지도</strong></li>
+          <li data-editable><strong>유관 부서:</strong> 교통 안전 교육 연계 등</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 14: TOPIC 07 (2/2) REFLECTION & COMMITMENT -->
+<section class="slide" id="s14" data-title="07 · 성찰 및 다짐 (2/2)" data-sub="부서 운영 성찰 및 차년도 추진 다짐" data-note="마지막으로 부서 운영 성찰과 차년도 다짐입니다. 올해 여러 사업을 동시다발적으로 추진하며 일부 아쉬움이 있었던 점을 돌아보고, 내년에는 핵심 과제에 선택과 집중하며 학교 공동체와의 협업으로 더 안정적인 생활안전 문화를 만들어 가겠습니다.">
+  <div class="slide-inner">
+    <header class="topic-header">
+      <div class="topic-meta">
+        <div class="topic-tag-group">
+          <span class="topic-num">07 · 실행 로드맵</span>
+          <span class="topic-sublabel">부서 운영 성찰 및 차년도 추진 다짐</span>
+        </div>
+        <div class="step-pills" aria-label="주제 내 단계">
+          <button type="button" class="step-pill" data-jump="12">1 / 2 · 실행 로드맵</button>
+          <button type="button" class="step-pill current" data-jump="13">2 / 2 · 성찰 및 다짐</button>
+        </div>
+      </div>
+      <h2 class="topic-title" data-editable>부서 운영 성찰 및 차년도 추진 다짐</h2>
+    </header>
+
+    <div class="reflect-box" data-editable>
+      올해 생활안전부는 학생자치 활성화와 신규 사업 도입, 생활지도 및 학폭 대응 등 다양한 업무를 동시다발적으로 추진하는 과정에서, 운영 경험 축적과 업무 연속성 유지에 일부 아쉬움과 빈틈이 있었습니다.
+    </div>
+
+    <div class="reflect-2-grid">
+      <article class="reflect-card">
+        <h3 data-editable>01 · 선택과 집중</h3>
+        <p data-editable>학교폭력 사전 안내·가정 소통, 학생자치 성과 공유, 생활규정 적용 일관성에 부서 역량을 우선 집중하겠습니다.</p>
+      </article>
+      <article class="reflect-card">
+        <h3 data-editable>02 · 협업 체계 보완</h3>
+        <p data-editable>부서 단독 대응의 한계를 넘어 담임교사, 유관 부서, 학생회, 학부모와의 긴밀한 협력을 통해 안정적인 생활안전 문화를 만들어 가겠습니다.</p>
+      </article>
+    </div>
+
+    <div class="callout-banner">
+      <div class="callout-text" data-editable>핵심 과제 선택과 집중 + 교원·유관 부서·가정의 협업으로 부서 업무를 더 잘 꾸려야 하겠습니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 15: ENDING -->
+<section class="slide" id="s15" data-title="마무리" data-sub="감사합니다" data-note="이상으로 2026학년도 생활안전부 학교평가 결과 및 개선 방향 발표를 마치겠습니다. 경청해 주셔서 감사합니다.">
+  <div class="slide-inner">
+    <div class="ending-wrap">
+      <h1 data-editable>감사합니다.</h1>
+      <div class="ending-sub" data-editable>강북중학교 생활안전부</div>
+    </div>
+  </div>
 </section>
 
 </main>
 
-<!-- MODAL 1: School Violence Parent Communication Script -->
+<!-- Bottom Presenter & Navigation Dock -->
+<nav class="dock" aria-label="발표 제어 도구">
+  <button type="button" class="nav-arrow" id="prev" aria-label="이전 슬라이드">←</button>
+  <span class="counter" id="counter" aria-live="polite">1 / 15</span>
+  <button type="button" class="nav-arrow" id="next" aria-label="다음 슬라이드">→</button>
+  <span class="dock-sep" aria-hidden="true"></span>
+  <button type="button" id="btn-overview" title="전체 슬라이드 목차 (G)">목차 (G)</button>
+  <button type="button" id="btn-notes" title="발표자 노트 및 타이머 (S)">발표자 노트 (S)</button>
+  <button type="button" id="btn-font-down" title="글자 작게">A-</button>
+  <button type="button" id="btn-font-up" title="글자 크게">A+</button>
+  <span class="dock-sep" aria-hidden="true"></span>
+  <button type="button" id="btn-awake" title="화면 꺼짐 방지">화면 유지</button>
+  <button type="button" id="btn-edit" title="텍스트 직접 수정">편집 OFF</button>
+  <button type="button" id="btn-save" title="수정된 HTML 저장">저장</button>
+  <button type="button" id="btn-full" title="전체 화면 (F)">전체 화면</button>
+</nav>
+
+<!-- Presenter Notes Drawer -->
+<aside class="presenter-drawer" id="presenter-drawer" aria-label="발표자 노트">
+  <div class="presenter-top">
+    <strong>발표자 노트 · <span id="note-slide-title">표지</span></strong>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="presenter-timer" id="presenter-timer">00:00</span>
+      <button type="button" id="btn-timer-reset">초기화</button>
+      <button type="button" id="btn-notes-close" aria-label="발표자 노트 닫기">✕</button>
+    </div>
+  </div>
+  <div class="presenter-body" id="note-body"></div>
+  <div class="presenter-next" id="note-next"></div>
+</aside>
+
+<!-- MODAL: School Violence Parent Communication Script -->
 <dialog id="modal-violence-script" aria-labelledby="m1-title">
-  <div class="modal-top">
+  <div class="modal-head">
     <h3 id="m1-title">학교폭력 예방 · 가정 선제 공유 소통 예시 및 핵심 원칙</h3>
-    <button type="button" class="close" aria-label="닫기">✕</button>
+    <button type="button" class="modal-close" aria-label="닫기">✕</button>
   </div>
   <div class="modal-body">
     <p>갈등이나 폭력 징후가 <strong>일회성에 그치지 않고 반복 인지</strong>된 경우, 사안이 커지기 전에 가정에 아래와 같이 투명하게 공유합니다.</p>
-    <div class="script-bubble">
+    <div class="script-quote">
       "어머님(아버님), 자녀가 교내에서 OO 행동을 한다는 이야기가 있어 제가 직접 학생에게 확인하고 지도하였습니다. 학교에서도 계속 살피겠으나, 가정에서도 이 부분을 함께 확인하시고 지도해 주시면 감사드리겠습니다."
     </div>
     <ul class="modal-list">
@@ -876,339 +1835,314 @@ dialog::backdrop{background:#202d438f;backdrop-filter:blur(5px)}
   </div>
 </dialog>
 
-<!-- MODAL 2: Department Reflection -->
-<dialog id="modal-reflection" aria-labelledby="m2-title">
-  <div class="modal-top">
-    <h3 id="m2-title">부서 운영 성찰 및 차년도 추진 다짐</h3>
-    <button type="button" class="close" aria-label="닫기">✕</button>
+<!-- MODAL: Slide Overview -->
+<dialog id="modal-overview" aria-labelledby="m2-title">
+  <div class="modal-head">
+    <h3 id="m2-title">전체 슬라이드 목차 (15장)</h3>
+    <button type="button" class="modal-close" aria-label="닫기">✕</button>
   </div>
-  <div class="modal-body">
-    <p>올해 생활안전부는 학생자치 활성화와 신규 사업 도입, 생활지도 및 학폭 대응 등 다양한 업무를 동시다발적으로 추진하는 과정에서, 운영 경험 축적과 업무 연속성 유지에 일부 아쉬움과 빈틈이 있었습니다.</p>
-    <ul class="modal-list">
-      <li><strong>선택과 집중:</strong> 학교폭력 사전 안내·가정 소통, 학생자치 성과 공유, 생활규정 적용 일관성에 부서 역량을 우선 집중하겠습니다.</li>
-      <li><strong>협업 체계 보완:</strong> 부서 단독 대응의 한계를 넘어 담임교사, 유관 부서, 학생회, 학부모와의 긴밀한 협력을 통해 안정적인 생활안전 문화를 만들어 가겠습니다.</li>
-    </ul>
-  </div>
+  <div class="overview-grid" id="overview-grid"></div>
 </dialog>
 
 <script>
 'use strict';
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const slides=$$('.slide');
-let index=0, editing=false, selected=null, drag=null;
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const slides = $$('.slide');
+  let index = 0;
+  let editing = false;
+  let fontScale = 1;
+  let timerSec = 0;
+  let timerId = null;
 
-function finishText(){
-  const t=$('[contenteditable=true]');
-  if(t){t.removeAttribute('contenteditable');t.blur();}
-}
-function select(el){
-  selected?.classList.remove('selected');
-  selected=el;
-  selected?.classList.add('selected');
-}
-function move(el,x,y){
-  el.dataset.x=x; el.dataset.y=y;
-  el.style.translate=`${x}px ${y}px`;
-}
-function show(n){
-  const target=Math.max(0,Math.min(slides.length-1,n));
-  finishText(); select(null);
-  index=target;
-  slides.forEach((s,i)=>{
-    s.classList.toggle('active',i===index);
-    s.inert=i!==index;
-    s.setAttribute('aria-hidden',i!==index);
-  });
-  $('#counter').value=(index+1)+' / '+slides.length;
-  $('.progress i').style.height=((index+1)/slides.length*100)+'%';
-  $('#prev').disabled=index===0;
-  $('#next').disabled=index===slides.length-1;
-  window.scrollTo(0,0);
-}
+  const progressBar = $('#progress-bar');
+  const counterEl = $('#counter');
+  const prevBtn = $('#prev');
+  const nextBtn = $('#next');
+  const toastEl = $('#toast');
+  const drawerEl = $('#presenter-drawer');
+  const noteTitleEl = $('#note-slide-title');
+  const noteBodyEl = $('#note-body');
+  const noteNextEl = $('#note-next');
+  const timerEl = $('#presenter-timer');
 
-$('#prev').onclick=()=>show(index-1);
-$('#next').onclick=()=>show(index+1);
-$('#fullscreen').onclick=async()=>{
-  try{
-    if(document.fullscreenElement) await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
-  }catch{
-    $('#status').textContent='브라우저의 F11 키로 전체 화면을 켜세요.';
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
   }
-};
 
-/* Jump pills on Slide 1 */
-$$('[data-jump]').forEach(btn=>{
-  btn.addEventListener('click',()=>{if(!editing) show(+btn.dataset.jump);});
-});
-
-/* Slide 2: Interactive Score Filter & Detail */
-const metricDetails={
-  m18:{
-    title:'18번 · 학생자치 활성화 (평균 4.40)',
-    body:'교원(4.9)과 학생(4.1)·학부모(4.2) 간 0.7~0.8점 격차가 존재합니다. 학생회 활동은 크게 늘었으나 일반 학생에게 성과가 보이는 전달 경로 확충이 핵심입니다.',
-    alert:false
-  },
-  m19:{
-    title:'19번 · 공동체형 인성·생활규약 (평균 4.40)',
-    body:'그린마일리지는 학부모에게 호평을 받았으나, 일부 학생은 교내 규칙이 안 지켜진다고 체감합니다. 교원 간 벌점 기준 통일이 필요합니다.',
-    alert:false
-  },
-  m22:{
-    title:'22번 · 학교폭력 예방 및 대응 (평균 4.37 · 최우선 과제)',
-    body:'교원(4.9) 대비 학생(4.1)·학부모(4.1) 점수가 학교 전체 문항 중 공동 최하위입니다. 학기 초 절차 사전 안내와 반복 갈등 시 가정 선제 공유가 시급합니다.',
-    alert:true
+  function updateNotes() {
+    const cur = slides[index];
+    const nxt = slides[index + 1];
+    noteTitleEl.textContent = cur.dataset.title || `슬라이드 ${index + 1}`;
+    noteBodyEl.textContent = cur.dataset.note || '';
+    noteNextEl.textContent = nxt
+      ? `다음 슬라이드: ${nxt.dataset.title} — ${nxt.dataset.sub || ''}`
+      : '마지막 슬라이드입니다.';
   }
-};
 
-$$('.score-item').forEach(item=>{
-  item.addEventListener('click',()=>{
-    if(editing) return;
-    $$('.score-item').forEach(x=>x.classList.remove('selected-metric'));
-    item.classList.add('selected-metric');
-    const info=metricDetails[item.dataset.metric];
-    $('#metric-detail-title').textContent=info.title;
-    $('#metric-detail-body').textContent=info.body;
-    $('#metric-detail').classList.toggle('alert',info.alert);
-  });
-});
+  function renderOverview() {
+    const grid = $('#overview-grid');
+    grid.innerHTML = slides.map((s, i) => `
+      <button type="button" class="ov-item ${i === index ? 'current' : ''}" data-ov-jump="${i}">
+        <span class="ov-num">${String(i + 1).padStart(2, '0')} / ${slides.length}</span>
+        <span class="ov-title">${s.dataset.title || ''}</span>
+        <span class="ov-sub">${s.dataset.sub || ''}</span>
+      </button>
+    `).join('');
+  }
 
-$$('#score-filters button').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    if(editing) return;
-    $$('#score-filters button').forEach(b=>b.setAttribute('aria-pressed',b===btn));
-    const f=btn.dataset.filter;
-    $$('.bar-row').forEach(row=>{
-      const g=row.dataset.group;
-      const showRow = f==='all' || f===g || (f==='gap' && (g==='teacher' || g==='student' || g==='parent'));
-      row.classList.toggle('dim',!showRow);
+  function show(n) {
+    const target = Math.max(0, Math.min(slides.length - 1, n));
+    index = target;
+    slides.forEach((s, i) => {
+      const active = i === index;
+      s.classList.toggle('active', active);
+      s.setAttribute('aria-hidden', String(!active));
+      s.inert = !active;
+      if (active) s.scrollTop = 0;
     });
-    if(f==='gap'){
-      $('#metric-detail-title').textContent='핵심 진단 · 교원(4.9) vs 학생·학부모(4.1~4.2)';
-      $('#metric-detail-body').textContent='학교 내부의 노력(교원 4.9)이 학생·학부모에게 충분히 전달·체감되지 않는 구조입니다. "보이는 공유"와 "사전 절차 안내"가 격차 해소의 열쇠입니다.';
-      $('#metric-detail').classList.add('alert');
-    }
-  });
-});
+    counterEl.textContent = `${index + 1} / ${slides.length}`;
+    progressBar.style.width = `${((index + 1) / slides.length) * 100}%`;
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === slides.length - 1;
+    updateNotes();
+  }
 
-/* Slide 3: Qualitative Voices Filter */
-const voices=[
-  {cat:'autonomy',type:'good',who:'교원 · 18번',tag:'학생자치',text:'"학교장 간담회를 통해 자신의 의견이 반영되는 과정을 학생들이 몸소 느끼는 민주주의형 교육이 참 좋았다."'},
-  {cat:'guidance',type:'good',who:'학부모 · 19번',tag:'생활지도',text:'"그린마일리지가 학생들에게 동기 부여가 되는 모습을 확인했다. 부모로서도 은근 기다리게 되는 상점 숫자다."'},
-  {cat:'violence',type:'good',who:'학생 · 22번',tag:'학교폭력',text:'"경찰체험을 한번 즐겼다 / 재밌었다."'},
+  prevBtn.addEventListener('click', () => show(index - 1));
+  nextBtn.addEventListener('click', () => show(index + 1));
 
-  {cat:'violence',type:'hot',who:'학생 · 22번',tag:'학교폭력',text:'"전혀 대응도 똑바로 안 하고 가해자만 편한 학교 생활이었다."'},
-  {cat:'violence',type:'hot',who:'학부모 · 자유 서술',tag:'학교폭력',text:'"문제 발생 시 1차로 양측 부모에게 통보해 달라. 사전 안내 없이 일방적으로 심의위에 회부되는 느낌이다."'},
-  {cat:'autonomy',type:'hot',who:'학생 · 학부모 · 18번',tag:'학생자치',text:'"학생회 아니라서 모르겠다 / 기억에 안 남고 왜 하는지 모르겠다 / 일반 학생의 학급회의가 활성화되면 좋겠다."'},
-  {cat:'guidance',type:'hot',who:'학생 · 19번',tag:'생활지도',text:'"규칙을 해도 안 지켜진다, 하나도 안 지킨다 / 가정통신문이 너무 많다."'},
-  {cat:'env',type:'hot',who:'학부모 · 자유 서술',tag:'복장·체육복',text:'"체육복·후드자켓 사이즈가 없어 학기 중 구매 불가. 날이 추운데 바지가 작아 반바지를 입는다."'},
-  {cat:'env',type:'hot',who:'학생 · 학부모 · 자유',tag:'안전·질서',text:'"신발장 혼잡(안전 우려) · 실내화 구비 요청 · 자전거 안전교육 희망 · 급식 줄 번호순 및 소외 예방 요청."'}
-];
-
-function renderVoices(cat){
-  const goodBox=$('#good-list'), hotBox=$('#hot-list');
-  const filtered=cat==='all'?voices:voices.filter(v=>v.cat===cat);
-  const goods=filtered.filter(v=>v.type==='good');
-  const hots=filtered.filter(v=>v.type==='hot');
-  $('#good-count').textContent=goods.length+'건';
-  $('#hot-count').textContent=hots.length+'건';
-
-  const makeCard=v=>`<div class="quote-card"><div class="quote-meta"><span>${v.who}</span><span class="badge ${v.type==='hot'?'hot':'good'}">${v.tag}</span></div><div class="quote-text">${v.text}</div></div>`;
-  goodBox.innerHTML=goods.length?goods.map(makeCard).join(''):'<div class="quote-card empty-note">해당 영역의 별도 긍정 서술 없음 (환경 개선 요청 중심)</div>';
-  hotBox.innerHTML=hots.length?hots.map(makeCard).join(''):'<div class="quote-card empty-note">해당 영역의 개선 요구 없음</div>';
-}
-renderVoices('all');
-$$('#voice-tabs button').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    if(editing) return;
-    $$('#voice-tabs button').forEach(b=>b.setAttribute('aria-pressed',b===btn));
-    renderVoices(btn.dataset.cat);
-  });
-});
-
-/* Action Cards Toggle & Expand All */
-$$('.action-card').forEach(card=>{
-  card.addEventListener('click',()=>{
-    if(editing) return;
-    const open=card.classList.toggle('open');
-    card.setAttribute('aria-expanded',open);
-    const t=$('.action-toggle',card);
-    if(t) t.textContent=open?'접기':'상세';
-  });
-});
-$$('[data-expand-all]').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    if(editing) return;
-    const cards=$$('.action-card',$(btn.dataset.expandAll));
-    const allOpen=cards.every(c=>c.classList.contains('open'));
-    cards.forEach(c=>{
-      c.classList.toggle('open',!allOpen);
-      c.setAttribute('aria-expanded',!allOpen);
-      const t=$('.action-toggle',c);
-      if(t) t.textContent=!allOpen?'접기':'상세';
-    });
-    btn.textContent=!allOpen?'전체 접기':'전체 펼치기';
-  });
-});
-
-/* Reveal Button (Slide 6) */
-$$('.reveal').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    if(editing) return;
-    const on=btn.classList.toggle('visible');
-    btn.setAttribute('aria-expanded',on);
-    const arrow=btn.querySelector('.prompt span:last-child');
-    if(arrow) arrow.textContent=on?'▲':'▼';
-  });
-});
-
-/* Slide 8: Roadmap Filter */
-$$('#road-filters button').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    if(editing) return;
-    $$('#road-filters button').forEach(b=>b.setAttribute('aria-pressed',b===btn));
-    const p=btn.dataset.phase;
-    $$('.road-card').forEach(c=>{
-      c.classList.toggle('dim',p!=='all' && c.dataset.phase!==p);
-    });
-  });
-});
-
-/* Modals */
-function openModal(id){
-  const d=document.getElementById(id);
-  if(editing||!d||d.open) return;
-  d.showModal();
-}
-$$('[data-modal]').forEach(b=>b.addEventListener('click',()=>openModal(b.dataset.modal)));
-$$('dialog').forEach(d=>{
-  $('.close',d).onclick=()=>d.close();
-  d.addEventListener('click',e=>{
-    if(e.target!==d) return;
-    const r=d.getBoundingClientRect();
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) d.close();
-  });
-});
-
-/* Edit Mode (Template Preserved) */
-$('#edit').onclick=()=>{
-  finishText();
-  editing=!editing;
-  document.body.classList.toggle('editing',editing);
-  $('#edit').textContent=editing?'편집 ON':'편집 OFF';
-  $('#edit').setAttribute('aria-pressed',editing);
-  select(null); drag=null;
-};
-
-for(const type of ['click','pointerdown','pointermove','pointerup','pointercancel','dblclick']){
-  document.addEventListener(type,e=>{
-    if(!editing||!e.target.closest?.('main')) return;
-    if(e.target.closest?.('[contenteditable]')){e.stopPropagation();return;}
-    const el=e.target.closest('[data-move]');
-    if(type==='click'){e.preventDefault();e.stopImmediatePropagation();if(el)select(el);return;}
-    if(type==='dblclick'){
-      e.preventDefault();e.stopImmediatePropagation();
-      if(e.ctrlKey){
-        finishText();
-        const t=e.target.closest('span,p,h1,h2,h3,li,strong,div');
-        if(!t||!t.closest('main')||t.querySelector('svg,canvas,input')) return;
-        t.contentEditable='true';t.focus();select(t.closest('[data-move]'));
-      }
+  /* Jump buttons (Hero TOC & Step Pills) */
+  document.addEventListener('click', (e) => {
+    const jumpBtn = e.target.closest('[data-jump]');
+    if (jumpBtn && !editing) {
+      show(Number(jumpBtn.dataset.jump));
       return;
     }
-    if(type==='pointerdown'&&el){
-      finishText();select(el);e.stopImmediatePropagation();
-      if(e.ctrlKey) return;
-      e.preventDefault();
-      drag={el,x:e.clientX,y:e.clientY,ox:+el.dataset.x||0,oy:+el.dataset.y||0};
-      el.setPointerCapture(e.pointerId);
+    const ovBtn = e.target.closest('[data-ov-jump]');
+    if (ovBtn) {
+      show(Number(ovBtn.dataset.ovJump));
+      $('#modal-overview').close();
+      return;
     }
-    if(type==='pointermove'&&drag){
-      e.stopImmediatePropagation();e.preventDefault();
-      move(drag.el,drag.ox+e.clientX-drag.x,drag.oy+e.clientY-drag.y);
+    const modalBtn = e.target.closest('[data-modal]');
+    if (modalBtn && !editing) {
+      const dlg = document.getElementById(modalBtn.dataset.modal);
+      if (dlg && !dlg.open) dlg.showModal();
     }
-    if((type==='pointerup'||type==='pointercancel')&&drag){
-      e.stopImmediatePropagation();drag=null;
+  });
+
+  /* Slide 2: Score group filter */
+  $$('#score-filters button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $$('#score-filters button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const f = btn.dataset.filter;
+      $$('#s2 .bar-row').forEach((row) => {
+        row.classList.toggle('dim', f !== 'all' && row.dataset.group !== f);
+      });
+    });
+  });
+
+  /* Slide 5: Hot voices category highlight */
+  $$('#voice-filters button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $$('#voice-filters button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const cat = btn.dataset.vcat;
+      $$('#hot-voices-grid .voice-card').forEach((card) => {
+        card.classList.toggle('dim', cat !== 'all' && card.dataset.vcat !== cat);
+      });
+    });
+  });
+
+  /* Slide 13: Roadmap phase highlight */
+  $$('#road-filters button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $$('#road-filters button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const phase = btn.dataset.phase;
+      $$('#s13 .road-card').forEach((card) => {
+        card.classList.toggle('dim', phase !== 'all' && card.dataset.phase !== phase);
+      });
+    });
+  });
+
+  /* Font scale controls */
+  function applyScale(next) {
+    fontScale = Math.max(0.85, Math.min(1.25, Math.round(next * 100) / 100));
+    document.documentElement.style.setProperty('--scale', String(fontScale));
+    showToast(`글자 크기 ${Math.round(fontScale * 100)}%`);
+  }
+  $('#btn-font-up').addEventListener('click', () => applyScale(fontScale + 0.08));
+  $('#btn-font-down').addEventListener('click', () => applyScale(fontScale - 0.08));
+
+  /* Overview modal */
+  function toggleOverview() {
+    const dlg = $('#modal-overview');
+    if (dlg.open) {
+      dlg.close();
+    } else {
+      renderOverview();
+      dlg.showModal();
     }
-  },true);
-}
-
-/* Keyboard Navigation */
-document.addEventListener('keydown',e=>{
-  if(e.target.closest('[contenteditable=true]')){
-    if(e.key==='Escape'){finishText();e.preventDefault();}
-    else if(e.shiftKey&&e.key==='Enter'){e.preventDefault();document.execCommand('insertLineBreak');}
-    e.stopPropagation();
-    return;
   }
-  if(e.target.matches('input,textarea,select')) return;
-  if(editing&&selected&&e.key.startsWith('Arrow')){
-    e.preventDefault();
-    const step=e.shiftKey?10:1;
-    move(selected,(+selected.dataset.x||0)+(e.key==='ArrowRight'?step:e.key==='ArrowLeft'?-step:0),(+selected.dataset.y||0)+(e.key==='ArrowDown'?step:e.key==='ArrowUp'?-step:0));
-    return;
-  }
-  if($('dialog[open]')) return;
-  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();show(index+1);}
-  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(index-1);}
-});
+  $('#btn-overview').addEventListener('click', toggleOverview);
 
-/* Save Edited HTML (Template Preserved) */
-$('#save').onclick=()=>{
-  finishText();
-  const clone=document.documentElement.cloneNode(true);
-  clone.querySelector('body').classList.remove('editing');
-  clone.querySelectorAll('.selected').forEach(e=>e.classList.remove('selected'));
-  clone.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
-  clone.querySelectorAll('dialog').forEach(d=>d.removeAttribute('open'));
-  clone.querySelectorAll('.slide').forEach((s,i)=>{s.classList.toggle('active',i===0);s.inert=i!==0;s.setAttribute('aria-hidden',i!==0);});
-  clone.querySelector('#counter').value='1 / '+slides.length;
-  clone.querySelector('.progress i').style.height=(1/slides.length*100)+'%';
-  clone.querySelector('#edit').textContent='편집 OFF';
-  clone.querySelector('#edit').setAttribute('aria-pressed','false');
-  clone.querySelector('#status').textContent='';
-  const blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'});
-  const a=document.createElement('a'), url=URL.createObjectURL(blob);
-  a.href=url; a.download='2026_생활안전부_학교평가_개선방향_편집본.html'; a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),30000);
-  $('#status').textContent='편집 내용을 담은 HTML을 저장했습니다.';
-};
-
-show(0);
-</script>
-<script id="lesson-screen-awake">(() => {
-  const button = document.getElementById('screen-awake');
-  let lock = null, pending = false;
-  const supported = !!navigator.wakeLock;
-  function display(active) {
-    button.textContent = active ? '화면 유지 중' : supported ? '화면 유지 재시도' : '화면 유지 미지원';
-    button.dataset.state = active ? 'active' : 'inactive';
-    button.title = active ? '발표자료가 보이는 동안 화면이 꺼지지 않도록 유지합니다.' : supported ? '화면 유지를 다시 요청합니다.' : '이 브라우저에서는 화면 유지 기능을 사용할 수 없습니다.';
-    button.disabled = !supported;
+  /* Presenter notes & timer */
+  function formatTime(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
   }
-  async function acquire() {
-    if (!supported || document.visibilityState !== 'visible' || lock || pending) return;
-    pending = true;
+  function startTimer() {
+    if (timerId) return;
+    timerId = setInterval(() => {
+      timerSec += 1;
+      timerEl.textContent = formatTime(timerSec);
+    }, 1000);
+  }
+  function toggleNotes() {
+    const open = drawerEl.classList.toggle('open');
+    $('#btn-notes').classList.toggle('active-tool', open);
+    if (open) startTimer();
+  }
+  $('#btn-notes').addEventListener('click', toggleNotes);
+  $('#btn-notes-close').addEventListener('click', toggleNotes);
+  $('#btn-timer-reset').addEventListener('click', () => {
+    timerSec = 0;
+    timerEl.textContent = '00:00';
+  });
+
+  /* Fullscreen */
+  async function toggleFullscreen() {
     try {
-      const acquired = await navigator.wakeLock.request('screen');
-      lock = acquired;
-      display(!acquired.released);
-      acquired.addEventListener('release', () => {
-        if (lock === acquired) { lock = null; display(false); }
-      }, { once: true });
-      if (acquired.released) lock = null;
-    } catch { display(false); }
-    finally { pending = false; }
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      showToast('브라우저의 F11 키로 전체 화면을 전환하세요.');
+    }
   }
-  button.addEventListener('click', acquire);
-  document.addEventListener('visibilitychange', acquire);
-  document.addEventListener('pointerdown', acquire, { capture: true, passive: true });
-  document.addEventListener('keydown', acquire, true);
-  window.addEventListener('focus', acquire);
-  window.addEventListener('pageshow', acquire);
-  display(false);
-  acquire();
-})();</script>
+  $('#btn-full').addEventListener('click', toggleFullscreen);
 
+  /* Dialog close */
+  $$('dialog').forEach((d) => {
+    const closeBtn = $('.modal-close', d);
+    if (closeBtn) closeBtn.addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => {
+      if (e.target !== d) return;
+      const r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+    });
+  });
 
-</body></html>
+  /* Inline Text Edit Mode */
+  const editBtn = $('#btn-edit');
+  editBtn.addEventListener('click', () => {
+    editing = !editing;
+    document.body.classList.toggle('editing', editing);
+    editBtn.textContent = editing ? '편집 ON' : '편집 OFF';
+    editBtn.classList.toggle('active-tool', editing);
+    $$('[data-editable]').forEach((el) => {
+      el.contentEditable = editing ? 'true' : 'false';
+    });
+    showToast(editing ? '편집 모드: 점선 영역을 클릭해 글을 수정하세요.' : '편집 모드를 종료했습니다.');
+  });
+
+  /* Save HTML */
+  $('#btn-save').addEventListener('click', () => {
+    const wasEditing = editing;
+    if (wasEditing) editBtn.click();
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelector('body').classList.remove('editing');
+    clone.querySelectorAll('[contenteditable]').forEach((el) => el.removeAttribute('contenteditable'));
+    clone.querySelectorAll('dialog').forEach((d) => d.removeAttribute('open'));
+    clone.querySelector('#presenter-drawer').classList.remove('open');
+    clone.querySelector('#toast').classList.remove('show');
+    clone.querySelectorAll('.slide').forEach((s, i) => {
+      s.classList.toggle('active', i === 0);
+      s.setAttribute('aria-hidden', String(i !== 0));
+      s.inert = i !== 0;
+    });
+    clone.querySelector('#counter').textContent = `1 / ${slides.length}`;
+    clone.querySelector('#progress-bar').style.width = `${(1 / slides.length) * 100}%`;
+    const blob = new Blob(['<!doctype html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '2026_생활안전부_학교평가_피드백_개선본.html';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+    showToast('수정된 HTML 파일을 저장했습니다.');
+  });
+
+  /* Wake Lock */
+  const awakeBtn = $('#btn-awake');
+  let wakeLock = null;
+  async function requestWakeLock() {
+    if (!('wakeLock' in navigator)) {
+      awakeBtn.textContent = '화면 유지 미지원';
+      awakeBtn.disabled = true;
+      return;
+    }
+    try {
+      wakeLock = await navigator.wakeLock.request('screen');
+      awakeBtn.textContent = '화면 유지 중';
+      awakeBtn.classList.add('active-tool');
+      wakeLock.addEventListener('release', () => {
+        wakeLock = null;
+        awakeBtn.textContent = '화면 유지';
+        awakeBtn.classList.remove('active-tool');
+      });
+    } catch {
+      awakeBtn.textContent = '화면 유지';
+      awakeBtn.classList.remove('active-tool');
+    }
+  }
+  awakeBtn.addEventListener('click', () => {
+    if (wakeLock) {
+      wakeLock.release();
+      showToast('화면 유지를 해제했습니다.');
+    } else {
+      requestWakeLock();
+      showToast('발표 중 화면 꺼짐 방지를 켰습니다.');
+    }
+  });
+
+  /* Keyboard shortcuts */
+  document.addEventListener('keydown', (e) => {
+    if (e.target.isContentEditable || e.target.matches('input,textarea,select')) {
+      if (e.key === 'Escape' && editing) editBtn.click();
+      return;
+    }
+    if ($('dialog[open]')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      show(index + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      show(index - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      show(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      show(slides.length - 1);
+    } else if (e.key === 's' || e.key === 'S') {
+      e.preventDefault();
+      toggleNotes();
+    } else if (e.key === 'g' || e.key === 'G') {
+      e.preventDefault();
+      toggleOverview();
+    } else if (e.key === 'f' || e.key === 'F') {
+      e.preventDefault();
+      toggleFullscreen();
+    }
+  });
+
+  show(0);
+})();
+</script>
+</body>
+</html>
